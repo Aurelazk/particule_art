@@ -1,0 +1,694 @@
+{
+  "schema": "voie-lactee/content/v1",
+  "generatedAt": "2026-12-05",
+  "notice": "Textes d’ambiance et notices factuelles. Les narratifs existants sont conservés ; les notices sont distinctes et vérifiables dans le manifeste.",
+  "acts": [
+    {
+      "id": "01-sacre",
+      "title": "I. Le Sacré",
+      "emotion": "La peur",
+      "color": "#6d5bd0",
+      "description": "L’homme se mesure à l’invisible : le ciel se déchire, les corps se relèvent.",
+      "count": 9,
+      "intro": "Avant la lumière, il y a la peur. Les corps se tiennent au bord du visible, et le ciel s’ouvre comme une plaie.",
+      "outro": "Le sacré ne console pas : il révèle ce qui nous dépasse.",
+      "soundscape": "act-01"
+    },
+    {
+      "id": "02-amour",
+      "title": "II. L’Amour",
+      "emotion": "Le désir",
+      "color": "#d16b9a",
+      "description": "Le regard se perd dans un autre regard ; la chair devient promesse.",
+      "count": 15,
+      "intro": "Deux regards suffisent à déplacer le monde. La chair devient promesse, la promesse devient peinture.",
+      "outro": "Aimer, c’est accepter d’être vu dans sa fragilité.",
+      "soundscape": "act-02"
+    },
+    {
+      "id": "03-pouvoir",
+      "title": "III. Le Pouvoir",
+      "emotion": "L’orgueil",
+      "color": "#c8a24a",
+      "description": "Les souverains se donnent en spectacle ; la gloire se construit en surface.",
+      "count": 15,
+      "intro": "Les rois se donnent en spectacle. L’or, la pourpre et la pose fabriquent une éternité de surface.",
+      "outro": "Toute gloire peinte porte déjà l’ombre de sa chute.",
+      "soundscape": "act-03"
+    },
+    {
+      "id": "04-revolte",
+      "title": "IV. La Révolte",
+      "emotion": "La colère",
+      "color": "#c9503e",
+      "description": "La foule se lève, le pinceau devient un geste, l’ordre se fissure.",
+      "count": 8,
+      "intro": "La foule se lève, et le cadre tremble. La colère cherche une forme capable de contenir son débordement.",
+      "outro": "La révolte est une lumière qui refuse de demander la permission.",
+      "soundscape": "act-04"
+    },
+    {
+      "id": "05-guerre",
+      "title": "V. La Guerre",
+      "emotion": "L’effroi",
+      "color": "#8d4b3a",
+      "description": "Les corps remplacent les héros ; la lumière n’éclaire plus que la ruine.",
+      "count": 9,
+      "intro": "Ici, le bruit des armes se change en silence. Les chevaux, les lances et les corps composent une même catastrophe.",
+      "outro": "La guerre ne raconte pas la victoire : elle raconte ce qui reste.",
+      "soundscape": "act-05"
+    },
+    {
+      "id": "06-deuil",
+      "title": "VI. Le Deuil",
+      "emotion": "La tristesse",
+      "color": "#3f5a86",
+      "description": "On s’arrête devant l’absence ; le silence prend la place du récit.",
+      "count": 11,
+      "intro": "Le monde continue sans celle ou celui qui manque. La peinture apprend à tenir la place du vide.",
+      "outro": "Le deuil est une manière lente de regarder encore.",
+      "soundscape": "act-06"
+    },
+    {
+      "id": "07-melancolie",
+      "title": "VII. La Mélancolie",
+      "emotion": "La nostalgie",
+      "color": "#6f8196",
+      "description": "Une fenêtre, une chambre, un ciel gris : le temps ralentit jusqu’à s’arrêter.",
+      "count": 13,
+      "intro": "Une chambre, une fenêtre, un objet qu’on ne quitte pas des yeux. Le temps s’y dépose comme une poussière.",
+      "outro": "La mélancolie n’est pas l’absence du monde : c’est le monde devenu trop présent.",
+      "soundscape": "act-07"
+    },
+    {
+      "id": "08-reve",
+      "title": "VIII. Le Rêve",
+      "emotion": "L’émerveillement",
+      "color": "#8a6fb5",
+      "description": "Les images libèrent leurs règles ; l’étrange devient une évidence.",
+      "count": 10,
+      "intro": "Les échelles se perdent, les couleurs se dérèglent. Ce qui est peint ici n’obéit plus au jour.",
+      "outro": "Le rêve est la seule image dont on ne connaît jamais le cadre.",
+      "soundscape": "act-08"
+    },
+    {
+      "id": "09-joie",
+      "title": "IX. La Joie",
+      "emotion": "La lumière",
+      "color": "#d9a441",
+      "description": "L’été, la danse, l’eau : le bonheur se donne sans explication.",
+      "count": 15,
+      "intro": "La lumière se met à danser. Les corps, les tissus et les instruments semblent obéir à une même musique.",
+      "outro": "La joie est une preuve : le noir n’a pas tout pris.",
+      "soundscape": "act-09"
+    },
+    {
+      "id": "10-sublime",
+      "title": "X. Le Sublime",
+      "emotion": "Le vertige",
+      "color": "#9fb6c4",
+      "description": "La mer, la montagne, l’orage : le paysage devient une émotion sans visage.",
+      "count": 11,
+      "intro": "Quelque chose nous dépasse et nous sommes pourtant là. La montagne, la tempête, l’abîme : le vertige devient contemplation.",
+      "outro": "Le sublime commence quand l’œil renonce à mesurer.",
+      "soundscape": "act-10"
+    }
+  ],
+  "works": {
+    "24-vocation": {
+      "story": "Le Caravage, La Vocation de saint Matthieu, 1599–1600. San Luigi dei Francesi, Rome. CC0.",
+      "detailFocus": "regard",
+      "verified": true
+    },
+    "35-cene": {
+      "story": "Léonard de Vinci, La Cène, 1495–1498. Santa Maria delle Grazie, Milan. Public domain.",
+      "detailFocus": "main",
+      "verified": true
+    },
+    "37-ecole": {
+      "story": "Raphaël, L'École d'Athènes, 1509–1511. Musées du Vatican. Public domain.",
+      "detailFocus": "ciel",
+      "verified": true
+    },
+    "38-adam": {
+      "story": "Michel-Ange, La Création d’Adam, c. 1511. Chapelle Sixtine, Vatican. Public domain.",
+      "detailFocus": "ombre",
+      "verified": true
+    },
+    "69-jugement-bosch": {
+      "story": "Jérôme Bosch, Le Jugement dernier, vers 1504. Musée du Prado, Madrid. Public domain.",
+      "detailFocus": "regard",
+      "verified": false
+    },
+    "70-triomphe-mort": {
+      "story": "Pieter Bruegel l'Ancien, Le Triomphe de la mort, vers 1562. Musée du Prado, Madrid. Public domain.",
+      "detailFocus": "main",
+      "verified": true
+    },
+    "71-lamentation-giotto": {
+      "story": "Giotto di Bondone, La Lamentation, vers 1305. Chapelle des Scrovegni, Padoue. Public domain.",
+      "detailFocus": "ciel",
+      "verified": false
+    },
+    "72-christ-mort-mantegna": {
+      "story": "Andrea Mantegna, Le Christ mort, vers 1501. Pinacothèque de Brera, Milan. Public domain.",
+      "detailFocus": "ombre",
+      "verified": false
+    },
+    "74-christ-mort-holbein": {
+      "story": "Hans Holbein le Jeune, Le Christ mort, 1521. Musée d'Art de Bâle. Public domain.",
+      "detailFocus": "regard",
+      "verified": false
+    },
+    "06-perle": {
+      "story": "Johannes Vermeer, La Jeune Fille à la perle, c. 1665. Mauritshuis, La Haye. Public domain.",
+      "detailFocus": "regard",
+      "verified": true
+    },
+    "07-baiser": {
+      "story": "Gustav Klimt, Le Baiser, 1907–1908. Belvédère, Vienne. Public domain.",
+      "detailFocus": "main",
+      "verified": true
+    },
+    "11-venus": {
+      "story": "Sandro Botticelli, La Naissance de Vénus, c. 1485. Galerie des Offices, Florence. Public domain.",
+      "detailFocus": "corps",
+      "verified": true
+    },
+    "39-printemps": {
+      "story": "Sandro Botticelli, Le Printemps, c. 1480. Galerie des Offices, Florence. Public domain.",
+      "detailFocus": "lumière",
+      "verified": true
+    },
+    "43-arnolfini": {
+      "story": "Jan van Eyck, Les Époux Arnolfini, 1434. National Gallery, Londres. Public domain.",
+      "detailFocus": "regard",
+      "verified": true
+    },
+    "48-odalisque": {
+      "story": "Jean-Auguste-Dominique Ingres, La Grande Odalisque, 1814. Musée du Louvre, Paris. Public domain.",
+      "detailFocus": "main",
+      "verified": true
+    },
+    "50-olympia": {
+      "story": "Édouard Manet, Olympia, 1863. Musée d'Orsay, Paris. Public domain.",
+      "detailFocus": "corps",
+      "verified": true
+    },
+    "51-dejeuner": {
+      "story": "Édouard Manet, Le Déjeuner sur l’herbe, 1863. Musée d'Orsay, Paris. Public domain.",
+      "detailFocus": "lumière",
+      "verified": true
+    },
+    "56-adele": {
+      "story": "Gustav Klimt, Adèle Bloch-Bauer I, 1907. Neue Galerie, New York. Public domain.",
+      "detailFocus": "regard",
+      "verified": true
+    },
+    "76-judith-klimt": {
+      "story": "Gustav Klimt, Judith et la tête d'Holopherne, 1901. Belvédère, Vienne. Public domain.",
+      "detailFocus": "main",
+      "verified": true
+    },
+    "77-escarpolette": {
+      "story": "Jean-Honoré Fragonard, L'Escarpolette, 1767. Wallace Collection, Londres. Public domain.",
+      "detailFocus": "corps",
+      "verified": true
+    },
+    "78-amour-sacre-profane": {
+      "story": "Titien, Amour sacré et Amour profane, 1514. Galerie Borghèse, Rome. Public domain.",
+      "detailFocus": "lumière",
+      "verified": true
+    },
+    "79-naissance-venus-bouguereau": {
+      "story": "William-Adolphe Bouguereau, La Naissance de Vénus, 1879. Musée d'Orsay, Paris. Public domain.",
+      "detailFocus": "regard",
+      "verified": false
+    },
+    "80-beata-beatrix": {
+      "story": "Dante Gabriel Rossetti, Beata Beatrix, c. 1864–1870. Tate Britain, Londres. Public domain.",
+      "detailFocus": "main",
+      "verified": true
+    },
+    "82-venus-cabanel": {
+      "story": "Alexandre Cabanel, La Naissance de Vénus, 1863. Musée d'Orsay, Paris. Public domain.",
+      "detailFocus": "corps",
+      "verified": true
+    },
+    "09-joconde": {
+      "story": "Léonard de Vinci, La Joconde, c. 1503–1519. Musée du Louvre, Paris. Public domain.",
+      "detailFocus": "regard",
+      "verified": true
+    },
+    "13-ronde-nuit": {
+      "story": "Rembrandt, La Ronde de nuit, 1642. Rijksmuseum, Amsterdam. Public domain.",
+      "detailFocus": "main",
+      "verified": true
+    },
+    "33-anatomie": {
+      "story": "Rembrandt, La Leçon d'anatomie du docteur Tulp, 1632. Mauritshuis, La Haye. Public domain.",
+      "detailFocus": "drapé",
+      "verified": true
+    },
+    "36-hermine": {
+      "story": "Léonard de Vinci, La Dame à l'hermine, c. 1489–1490. Musée national, Cracovie. Public domain.",
+      "detailFocus": "ombre",
+      "verified": true
+    },
+    "44-ambassadeurs": {
+      "story": "Hans Holbein le Jeune, Les Ambassadeurs, 1533. National Gallery, Londres. Public domain.",
+      "detailFocus": "regard",
+      "verified": true
+    },
+    "45-menines": {
+      "story": "Diego Vélasquez, Les Ménines, 1656. Musée du Prado, Madrid. Public domain.",
+      "detailFocus": "main",
+      "verified": false
+    },
+    "55-madamex": {
+      "story": "John Singer Sargent, Madame X, 1883–1884. Metropolitan Museum of Art. Public domain.",
+      "detailFocus": "drapé",
+      "verified": true
+    },
+    "66-persan": {
+      "story": "École persane (à vérifier), Miniature persane — scène de Shahnameh, à vérifier. Collection Aga Khan. Public domain.",
+      "detailFocus": "ombre",
+      "verified": false
+    },
+    "67-moghol": {
+      "story": "Manohar, Portrait de Shah Jahan, 1628–1640. Public domain.",
+      "detailFocus": "regard",
+      "verified": false
+    },
+    "68-ottoman": {
+      "story": "École ottomane, Soliman recevant Isabelle et Sigismond, vers 1558. Public domain.",
+      "detailFocus": "main",
+      "verified": false
+    },
+    "83-sacre-napoleon": {
+      "story": "Jacques-Louis David, Le Sacre de Napoléon, 1805–1807. Musée du Louvre, Paris. Public domain.",
+      "detailFocus": "drapé",
+      "verified": true
+    },
+    "85-philippe-iv": {
+      "story": "Diego Vélasquez, Philippe IV en brun et argent, c. 1631–1635. National Gallery, Londres. Public domain.",
+      "detailFocus": "ombre",
+      "verified": true
+    },
+    "86-louis-xiv": {
+      "story": "Hyacinthe Rigaud, Portrait de Louis XIV, 1701. Musée du Louvre, Paris. Public domain.",
+      "detailFocus": "regard",
+      "verified": true
+    },
+    "87-henri-viii": {
+      "story": "Hans Holbein le Jeune, Portrait d'Henri VIII, c. 1537. Musée national, Madrid. Public domain.",
+      "detailFocus": "main",
+      "verified": true
+    },
+    "88-sardanapale": {
+      "story": "Eugène Delacroix, La Mort de Sardanapale, 1827. Musée du Louvre, Paris. Public domain.",
+      "detailFocus": "drapé",
+      "verified": true
+    },
+    "14-liberte": {
+      "story": "Eugène Delacroix, La Liberté guidant le peuple, 1830. Musée du Louvre, Paris. Public domain.",
+      "detailFocus": "poing",
+      "verified": true
+    },
+    "21-gauguin": {
+      "story": "Paul Gauguin, D'où venons-nous ? Que sommes-nous ? Où allons-nous ?, 1897–1898. Museum of Fine Arts, Boston. Public domain.",
+      "detailFocus": "regard",
+      "verified": true
+    },
+    "47-marat": {
+      "story": "Jacques-Louis David, La Mort de Marat, 1793. Musées royaux des Beaux-Arts, Bruxelles. Public domain.",
+      "detailFocus": "corps",
+      "verified": true
+    },
+    "49-radeau": {
+      "story": "Théodore Géricault, Le Radeau de la Méduse, 1819. Musée du Louvre, Paris. Public domain.",
+      "detailFocus": "ciel",
+      "verified": false
+    },
+    "52-ornans": {
+      "story": "Gustave Courbet, Un enterrement à Ornans, 1849–1850. Musée d'Orsay, Paris. Public domain.",
+      "detailFocus": "poing",
+      "verified": true
+    },
+    "84-serment-horaces": {
+      "story": "Jacques-Louis David, Le Serment des Horaces, 1784. Musée du Louvre, Paris. Public domain.",
+      "detailFocus": "regard",
+      "verified": true
+    },
+    "90-bateliers-volga": {
+      "story": "Ilya Repin, Les Bateliers de la Volga, c. 1870–1873. Musée russe, Saint-Pétersbourg. Public domain.",
+      "detailFocus": "corps",
+      "verified": true
+    },
+    "91-wagon-troisieme": {
+      "story": "Honoré Daumier, Le Wagon de troisième classe, c. 1856–1858. Musée d'Orsay, Paris. Public domain.",
+      "detailFocus": "ciel",
+      "verified": true
+    },
+    "16-mai": {
+      "story": "Francisco de Goya, Le 3 mai 1808, 1814. Musée du Prado, Madrid. Public domain.",
+      "detailFocus": "regard",
+      "verified": true
+    },
+    "73-saturne-goya": {
+      "story": "Francisco de Goya, Saturne dévorant son fils, 1819–1823. Musée du Prado, Madrid. Public domain.",
+      "detailFocus": "corps",
+      "verified": true
+    },
+    "89-massacre-scio": {
+      "story": "Eugène Delacroix, Le Massacre de Scio, 1824. Musée du Louvre, Paris. Public domain.",
+      "detailFocus": "ombre",
+      "verified": true
+    },
+    "94-apotheose-guerre": {
+      "story": "Vassili Vereshchagin, L'Apothéose de la guerre, 1871. Musée d'Art de Tver. Public domain.",
+      "detailFocus": "main",
+      "verified": true
+    },
+    "95-gassed": {
+      "story": "John Singer Sargent, Gassed, 1918–1919. Imperial War Museum, Londres. Public domain.",
+      "detailFocus": "regard",
+      "verified": true
+    },
+    "96-horreurs-guerre": {
+      "story": "Pierre Paul Rubens, Les Conséquences de la guerre, 1638. National Gallery, Londres. Public domain.",
+      "detailFocus": "corps",
+      "verified": false
+    },
+    "97-execution-maximilien": {
+      "story": "Édouard Manet, L'Exécution de l'empereur Maximilien, 1867–1869. Musée d'Art de Mannheim. Public domain.",
+      "detailFocus": "ombre",
+      "verified": true
+    },
+    "98-jeune-martyre": {
+      "story": "Paul Delaroche, Jeune martyre, 1855. Musée du Louvre, Paris. Public domain.",
+      "detailFocus": "main",
+      "verified": false
+    },
+    "99-pollice-verso": {
+      "story": "Jean-Léon Gérôme, Pollice Verso, 1872. Phoenix Art Museum. Public domain.",
+      "detailFocus": "regard",
+      "verified": true
+    },
+    "08-cri": {
+      "story": "Edvard Munch, Le Cri, 1893. Musée national, Oslo. Public domain.",
+      "detailFocus": "visage",
+      "verified": true
+    },
+    "23-ophelie": {
+      "story": "John Everett Millais, Ophélie, 1851–1852. Tate Britain, Londres. Public domain.",
+      "detailFocus": "main",
+      "verified": true
+    },
+    "26-corbeaux": {
+      "story": "Vincent van Gogh, Champ de blé aux corbeaux, 1890. Van Gogh Museum, Amsterdam. Public domain.",
+      "detailFocus": "regard",
+      "verified": true
+    },
+    "27-pommes": {
+      "story": "Vincent van Gogh, Les Mangeurs de pommes de terre, 1885. Van Gogh Museum, Amsterdam. Public domain.",
+      "detailFocus": "ombre",
+      "verified": true
+    },
+    "28-gachet": {
+      "story": "Vincent van Gogh, Portrait du docteur Gachet, 1890. Collection privée / Musée Van Gogh. Public domain.",
+      "detailFocus": "visage",
+      "verified": true
+    },
+    "34-fils": {
+      "story": "Rembrandt, Le Retour du fils prodigue, c. 1661–1669. Musée de l’Ermitage, Saint-Pétersbourg. Public domain.",
+      "detailFocus": "main",
+      "verified": true
+    },
+    "53-angelus": {
+      "story": "Jean-François Millet, L’Angélus, 1857–1859. Musée d'Orsay, Paris. Public domain.",
+      "detailFocus": "regard",
+      "verified": true
+    },
+    "57-mort": {
+      "story": "Egon Schiele, La Mort et la jeune fille, 1915. Belvédère, Vienne. Public domain.",
+      "detailFocus": "ombre",
+      "verified": true
+    },
+    "101-ile-morts": {
+      "story": "Arnold Böcklin, L'Île des morts, 1880. Musée d'Art de Bâle. Public domain.",
+      "detailFocus": "visage",
+      "verified": false
+    },
+    "105-sorrow": {
+      "story": "Vincent van Gogh, Douleur, 1882. Musée Van Gogh, Amsterdam. Public domain.",
+      "detailFocus": "main",
+      "verified": false
+    },
+    "109-vieil-homme": {
+      "story": "Vincent van Gogh, À la porte de l’éternité, 1890. Musée Van Gogh, Amsterdam. Public domain.",
+      "detailFocus": "regard",
+      "verified": false
+    },
+    "01b-nuit-rhone": {
+      "story": "Vincent van Gogh, La Nuit étoilée sur le Rhône, 1888. Musée d'Orsay, Paris. Public domain.",
+      "detailFocus": "fenêtre",
+      "verified": true
+    },
+    "54-whistler": {
+      "story": "James Abbott McNeill Whistler, Arrangement en gris et noir I (La Mère de l’artiste), 1871. Musée d'Orsay, Paris. Public domain.",
+      "detailFocus": "regard",
+      "verified": true
+    },
+    "03-autoportrait": {
+      "story": "Vincent van Gogh, Autoportrait, 1889. Musée d'Orsay, Paris. Public domain.",
+      "detailFocus": "main",
+      "verified": false
+    },
+    "05-nympheas": {
+      "story": "Claude Monet, Les Nymphéas, 1916. Art Institute of Chicago. Public domain.",
+      "detailFocus": "horizon",
+      "verified": true
+    },
+    "15-voyageur": {
+      "story": "Caspar David Friedrich, Le Voyageur au-dessus de la mer de nuages, c. 1818. Kunsthalle, Hambourg. Public domain.",
+      "detailFocus": "fenêtre",
+      "verified": true
+    },
+    "25-chambre": {
+      "story": "Vincent van Gogh, La Chambre à Arles, 1888. Van Gogh Museum, Amsterdam. Public domain.",
+      "detailFocus": "regard",
+      "verified": true
+    },
+    "29-gare": {
+      "story": "Claude Monet, La Gare Saint-Lazare, 1877. Musée d'Orsay, Paris. Public domain.",
+      "detailFocus": "main",
+      "verified": true
+    },
+    "32-delft": {
+      "story": "Johannes Vermeer, Vue de Delft, c. 1660–1661. Mauritshuis, La Haye. Public domain.",
+      "detailFocus": "horizon",
+      "verified": true
+    },
+    "46-tolede": {
+      "story": "El Greco, Vue de Tolède, c. 1596–1600. Metropolitan Museum of Art. Public domain.",
+      "detailFocus": "fenêtre",
+      "verified": true
+    },
+    "106-melencolia": {
+      "story": "Albrecht Dürer, Mélencolia I, 1514. Musée des Beaux-Arts, Leipzig. Public domain.",
+      "detailFocus": "regard",
+      "verified": true
+    },
+    "107-moine-mer": {
+      "story": "Caspar David Friedrich, Le Moine au bord de la mer, c. 1808–1810. Nationalgalerie, Berlin. Public domain.",
+      "detailFocus": "main",
+      "verified": true
+    },
+    "108-melancholie-munch": {
+      "story": "Edvard Munch, Mélancolie, 1892. Musée national, Oslo. Public domain.",
+      "detailFocus": "horizon",
+      "verified": false
+    },
+    "110-interieur-hammershoi": {
+      "story": "Vilhelm Hammershøi, Intérieur, c. 1900. Musée national, Copenhague. Public domain.",
+      "detailFocus": "fenêtre",
+      "verified": false
+    },
+    "01-nuit-etoilee": {
+      "story": "Vincent van Gogh, La Nuit étoilée, 1889. MoMA, New York. Public domain.",
+      "detailFocus": "lumière",
+      "verified": true
+    },
+    "22-rousseau": {
+      "story": "Henri Rousseau, Dans une forêt tropicale : lutte entre un tigre et un taureau, 1891. Cleveland Museum of Art. Public domain.",
+      "detailFocus": "regard",
+      "verified": true
+    },
+    "40-jardin": {
+      "story": "Jérôme Bosch, Le Jardin des délices, c. 1490–1510. Musée du Prado, Madrid. Public domain.",
+      "detailFocus": "main",
+      "verified": true
+    },
+    "42-babel": {
+      "story": "Pieter Bruegel l’Ancien, La Tour de Babel, 1563. Kunsthistorisches Museum, Vienne. Public domain.",
+      "detailFocus": "ombre",
+      "verified": true
+    },
+    "58-composition": {
+      "story": "Vassily Kandinsky, Composition VII, 1913. Musée national d’Art, Moscou. Public domain.",
+      "detailFocus": "lumière",
+      "verified": true
+    },
+    "59-carre": {
+      "story": "Kazimir Malevitch, Carré noir, 1915. Galerie Tretiakov, Moscou. Public domain.",
+      "detailFocus": "regard",
+      "verified": false
+    },
+    "112-cauchemar": {
+      "story": "Henry Fuseli, Le Cauchemar, 1781. Detroit Institute of Arts. Public domain.",
+      "detailFocus": "main",
+      "verified": true
+    },
+    "113-reve-rousseau": {
+      "story": "Henri Rousseau, Le Rêve, 1910. Museum of Modern Art, New York. Public domain.",
+      "detailFocus": "ombre",
+      "verified": false
+    },
+    "114-cyclope-redon": {
+      "story": "Odilon Redon, Le Cyclope, c. 1910. Musée d'Orsay, Paris. Public domain.",
+      "detailFocus": "lumière",
+      "verified": false
+    },
+    "115-ancient-days": {
+      "story": "William Blake, L'Ancien des jours, c. 1794. Tate Britain, Londres. Public domain.",
+      "detailFocus": "regard",
+      "verified": false
+    },
+    "02-tournesols": {
+      "story": "Vincent van Gogh, Les Tournesols, 1888. National Gallery, Londres. Public domain.",
+      "detailFocus": "corps",
+      "verified": true
+    },
+    "18-baigneuses": {
+      "story": "Paul Cézanne, Les Grandes Baigneuses, 1906. Philadelphia Museum of Art. Public domain.",
+      "detailFocus": "regard",
+      "verified": false
+    },
+    "31-laitiere": {
+      "story": "Johannes Vermeer, La Laitière, c. 1658–1661. Rijksmuseum, Amsterdam. Public domain.",
+      "detailFocus": "main",
+      "verified": true
+    },
+    "12-grande-jatte": {
+      "story": "Georges Seurat, Un dimanche après-midi à l’île de la Grande Jatte, 1884–1886. Art Institute of Chicago. Public domain.",
+      "detailFocus": "lumière",
+      "verified": false
+    },
+    "19-moulin": {
+      "story": "Pierre-Auguste Renoir, Bal du moulin de la Galette, 1876. Musée d'Orsay, Paris. Public domain.",
+      "detailFocus": "corps",
+      "verified": true
+    },
+    "20-danse": {
+      "story": "Edgar Degas, La Classe de danse, c. 1874. Musée d'Orsay, Paris. Public domain.",
+      "detailFocus": "regard",
+      "verified": true
+    },
+    "30-ombrelle": {
+      "story": "Claude Monet, Femme à l’ombrelle — Madame Monet et son fils, 1875. National Gallery of Art, Washington. Public domain.",
+      "detailFocus": "main",
+      "verified": true
+    },
+    "41-chasseurs": {
+      "story": "Pieter Bruegel l’Ancien, Les Chasseurs dans la neige, 1565. Kunsthistorisches Museum, Vienne. Public domain.",
+      "detailFocus": "lumière",
+      "verified": false
+    },
+    "60-joueurs": {
+      "story": "Paul Cézanne, Les Joueurs de cartes, 1890–1895. Metropolitan Museum of Art. Public domain.",
+      "detailFocus": "corps",
+      "verified": false
+    },
+    "62-danse": {
+      "story": "Henri Matisse, La Danse, 1910. Museum of Modern Art, New York. Public domain.",
+      "detailFocus": "regard",
+      "verified": false
+    },
+    "64-shower": {
+      "story": "Utagawa Hiroshige, Averse soudaine sur le pont Shin-Ōhashi, 1857. Metropolitan Museum of Art. Public domain.",
+      "detailFocus": "main",
+      "verified": true
+    },
+    "65-qingming": {
+      "story": "Zhang Zeduan, Le Long de la rivière pendant la fête de Qingming, XIIe siècle (à vérifier). Palais impérial, Pékin. Public domain.",
+      "detailFocus": "lumière",
+      "verified": true
+    },
+    "116-danse-noces": {
+      "story": "Pieter Bruegel l'Ancien, La Danse de noces, c. 1566. Detroit Institute of Arts. Public domain.",
+      "detailFocus": "corps",
+      "verified": true
+    },
+    "117-baignade-asnieres": {
+      "story": "Georges Seurat, Baignade à Asnières, 1884. National Gallery, Londres. Public domain.",
+      "detailFocus": "regard",
+      "verified": true
+    },
+    "118-bord-mer-sorolla": {
+      "story": "Joaquín Sorolla, Enfants dans la mer, plage de Valence, 1908. Public domain.",
+      "detailFocus": "main",
+      "verified": false
+    },
+    "04-impression": {
+      "story": "Claude Monet, Impression, soleil levant, 1872. Musée Marmottan Monet, Paris. Public domain.",
+      "detailFocus": "horizon",
+      "verified": true
+    },
+    "10-vague": {
+      "story": "Katsushika Hokusai, La Grande Vague de Kanagawa, c. 1831. Metropolitan Museum of Art. Public domain.",
+      "detailFocus": "regard",
+      "verified": true
+    },
+    "17-pluie": {
+      "story": "J. M. W. Turner, Pluie, vapeur et vitesse, 1844. Bibliothèque universitaire KU Leuven. Public domain.",
+      "detailFocus": "ciel",
+      "verified": false
+    },
+    "61-saintevictoire": {
+      "story": "Paul Cézanne, La Montagne Sainte-Victoire, 1897. Scottish National Gallery. Public domain.",
+      "detailFocus": "main",
+      "verified": false
+    },
+    "63-fuji": {
+      "story": "Katsushika Hokusai, Le Fuji rouge, c. 1830–1832. Metropolitan Museum of Art. Public domain.",
+      "detailFocus": "horizon",
+      "verified": false
+    },
+    "121-temeraire": {
+      "story": "J. M. W. Turner, Le Téméraire remorqué, 1839. National Gallery, Londres. Public domain.",
+      "detailFocus": "regard",
+      "verified": true
+    },
+    "122-tempete-neige": {
+      "story": "J. M. W. Turner, Tempête de neige, 1842. Tate Britain, Londres. Public domain.",
+      "detailFocus": "ciel",
+      "verified": false
+    },
+    "123-chariot-foin": {
+      "story": "John Constable, Le Chariot de foin, 1821. National Gallery, Londres. Public domain.",
+      "detailFocus": "main",
+      "verified": true
+    },
+    "124-oxbow": {
+      "story": "Thomas Cole, The Oxbow, 1836. Metropolitan Museum of Art. Public domain.",
+      "detailFocus": "horizon",
+      "verified": true
+    },
+    "125-sierra-nevada": {
+      "story": "Albert Bierstadt, Among the Sierra Nevada, California, 1868. Smithsonian American Art Museum. Public domain.",
+      "detailFocus": "regard",
+      "verified": true
+    }
+  }
+}

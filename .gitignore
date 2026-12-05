@@ -19,6 +19,4 @@ Thumbs.db
 *.log
 npm-debug.log*
 
-# Local data
-artworks/hd/
-*.webp
+

@@ -49,13 +49,13 @@ void main(){
   vC=col;vAux=vec3(aR.x,smoothstep(.68,1.,g)*f,spec*f);vA=clamp(uAlpha*mix(.52,1.,f),0.,1.);vSoft=1.-f;
 }`;
 const FS = `
-precision mediump float;varying vec3 vC,vAux;varying float vA,vSoft;
+precision mediump float;uniform vec3 uAmb;varying vec3 vC,vAux;varying float vA,vSoft;
 void main(){vec2 c=gl_PointCoord-.5;float r=dot(c,c);if(r>.34)discard;
   float sharp=1.-smoothstep(.12,.25,r),soft=1.-smoothstep(0.,.25,r);
   float halo=exp(-r*17.)*vAux.y;
   float crack=smoothstep(.972,1.,sin((c.x*23.+c.y*17.+vAux.x*31.)*1.7))*.055*vAux.y;
   float varnish=pow(max(0.,1.-length(c)*1.6),2.)*vAux.z;
-  vec3 col=vC*(1.-crack)+vec3(.58,.68,1.)*(halo*.42+varnish*.22);
+  vec3 col=vC*(1.-crack)+mix(vec3(.58,.68,1.),uAmb*1.5,.55)*(halo*.42+varnish*.22);
   gl_FragColor=vec4(col,vA*clamp(mix(sharp,soft,vSoft)+halo*.34,0.,1.));}`;
 const SVS = `precision mediump float;attribute vec3 aP;attribute float aS;
 uniform mat4 uVP;uniform float uTime,uDpr;varying float vA;
@@ -103,7 +103,7 @@ export class GLRenderer{
     this.pProg=program(gl,VS,FS);
     this.sProg=program(gl,SVS,SFS);
     this.lProg=program(gl,LVS,LFS);
-    this._uniformLocs(gl,this.pProg,['uVP','uCam','uPos','uLight','uRot','uScale','uFocus','uAlpha','uTime','uDpr','uPoint','uRelief','uDrift','uDebug','uRoll'],this.U);
+    this._uniformLocs(gl,this.pProg,['uVP','uCam','uPos','uLight','uRot','uScale','uFocus','uAlpha','uTime','uDpr','uPoint','uRelief','uDrift','uDebug','uRoll','uAmb'],this.U);
     this._uniformLocs(gl,this.sProg,['uVP','uTime','uDpr'],this.SU);
     this._uniformLocs(gl,this.lProg,['uVP','uA'],this.LU);
     gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
@@ -121,7 +121,7 @@ export class GLRenderer{
   _onRestored(){this.ctxLost=false;if(this.onContextRestored)this.onContextRestored();}
   async handleContextLoss(){if(!this.ctxLostPromise){this.ctxLostPromise=new Promise(res=>{this.ctxLostResolve=res;});}return this.ctxLostPromise;}
   restore(){try{this.initShadersAfterLoss();}catch(e){}this.ctxLostResolve&&this.ctxLostResolve();this.ctxLostPromise=null;}
-  initShadersAfterLoss(){const gl=this.gl;this.pProg=program(gl,VS,FS);this.sProg=program(gl,SVS,SFS);this.lProg=program(gl,LVS,LFS);this._uniformLocs(gl,this.pProg,['uVP','uCam','uPos','uLight','uRot','uScale','uFocus','uAlpha','uTime','uDpr','uPoint','uRelief','uDrift','uDebug','uRoll'],this.U);this._uniformLocs(gl,this.sProg,['uVP','uTime','uDpr'],this.SU);this._uniformLocs(gl,this.lProg,['uVP','uA'],this.LU);this.workVao.forEach(v=>{if(v.vao)this.deleteVAO(v.vao);v.vao=null});this.workVao.clear();}
+  initShadersAfterLoss(){const gl=this.gl;this.pProg=program(gl,VS,FS);this.sProg=program(gl,SVS,SFS);this.lProg=program(gl,LVS,LFS);this._uniformLocs(gl,this.pProg,['uVP','uCam','uPos','uLight','uRot','uScale','uFocus','uAlpha','uTime','uDpr','uPoint','uRelief','uDrift','uDebug','uRoll','uAmb'],this.U);this._uniformLocs(gl,this.sProg,['uVP','uTime','uDpr'],this.SU);this._uniformLocs(gl,this.lProg,['uVP','uA'],this.LU);this.workVao.forEach(v=>{if(v.vao)this.deleteVAO(v.vao);v.vao=null});this.workVao.clear();}
   setHidden(hidden){this.hidden=hidden;}
   setPaused(paused){this.paused=paused;}
   resize(){
@@ -165,8 +165,10 @@ export class GLRenderer{
     this.bindVAO(null);
     v.vao=vao;v.prog=program;
   }
-  drawFrame({VP,CAM,time,visibleWorks,dpr,pointScale,reduced,debug}){
+  drawFrame({VP,CAM,time,visibleWorks,dpr,pointScale,reduced,debug,ambient}){
     const gl=this.gl;if(!gl||this.ctxLost||this.hidden||this.paused)return 0;
+    const amb=ambient||[.55,.62,.85];
+    gl.clearColor(amb[0]*.012,amb[1]*.012,amb[2]*.016,1);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     // stars
     gl.useProgram(this.sProg);
@@ -178,6 +180,7 @@ export class GLRenderer{
     gl.drawArrays(gl.POINTS,0,this.starN);
     gl.useProgram(this.pProg);
     gl.uniformMatrix4fv(this.U.uVP,false,VP);
+    gl.uniform3fv(this.U.uAmb,new Float32Array(amb));
     gl.uniform3fv(this.U.uCam,new Float32Array(CAM));
     gl.uniform3fv(this.U.uLight,new Float32Array(norm([-.65,.42,.75])));
     gl.uniform1f(this.U.uTime,time);gl.uniform1f(this.U.uDpr,dpr);

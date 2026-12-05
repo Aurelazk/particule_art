@@ -46,7 +46,9 @@ function makeBuilder(px, target, salt) {
       const p = order[idx++]; if (px.mask && !px.mask[p]) continue;
       const iy = (p / ow) | 0, ix = p - iy * ow, u = (ix + rnd()) / ow, v = (iy + rnd()) / oh;
       const lu = sample(px.L, px.w, px.h, u, v); if (lu < 0.012) continue;
-      const prob = 0.55 + 0.45 * lu; if (rnd() > prob) continue;
+      const ex = Math.abs(sample(px.NX, px.w, px.h, u, v)), ey = Math.abs(sample(px.NY, px.w, px.h, u, v));
+      const edge = Math.min(1, (ex + ey) * 1.6);
+      const prob = clamp(0.44 + 0.42 * lu + 0.38 * edge, 0.08, 0.99); if (rnd() > prob) continue;
       const f = n * STRIDE, gain = clamp(0.78 / prob, 0.6, 1.3), cg = px.colorGain || [1, 1, 1];
       arr[f] = (u - 0.5) * px.aspect * 2 + (rnd() - 0.5) * 0.0012 / px.aspect;
       arr[f + 1] = (0.5 - v) * 2 + (rnd() - 0.5) * 0.0012;
@@ -68,6 +70,17 @@ function makeBuilder(px, target, salt) {
 
 self.onmessage = async e => {
   const d = e.data;
+  if (d.type === 'prepBitmap') {
+    try {
+      const px = prep(d.bitmap, d.maxDim);
+      d.bitmap.close?.();
+      const transfer = [px.L.buffer, px.H.buffer, px.NX.buffer, px.NY.buffer];
+      if (px.mask) transfer.push(px.mask.buffer);
+      for (const c of px.ch) transfer.push(c.buffer);
+      self.postMessage({ type: 'prepDone', id: d.id, key: d.key, w: px.w, h: px.h, aspect: px.aspect, colorGain: px.colorGain, hue: px.hue, lum: px.lum, cropBox: px.cropBox, srcMean: px.srcMean, L: px.L, H: px.H, NX: px.NX, NY: px.NY, mask: px.mask, ch: px.ch }, transfer);
+    } catch (err) { self.postMessage({ type: 'prepError', id: d.id, key: d.key, message: String(err) }) }
+    return;
+  }
   if (d.type === 'prep') {
     try {
       const img = await createImageBitmap(new Blob([d.imageBytes]));
@@ -76,7 +89,7 @@ self.onmessage = async e => {
       const transfer = [px.L.buffer, px.H.buffer, px.NX.buffer, px.NY.buffer];
       if (px.mask) transfer.push(px.mask.buffer);
       for (const c of px.ch) transfer.push(c.buffer);
-      self.postMessage({ type: 'prepDone', id: d.id, w: px.w, h: px.h, aspect: px.aspect, colorGain: px.colorGain, hue: px.hue, lum: px.lum, cropBox: px.cropBox, srcMean: px.srcMean, L: px.L, H: px.H, NX: px.NX, NY: px.NY, mask: px.mask, ch: px.ch }, transfer);
+      self.postMessage({ type: 'prepDone', id: d.id, key: d.key, w: px.w, h: px.h, aspect: px.aspect, colorGain: px.colorGain, hue: px.hue, lum: px.lum, cropBox: px.cropBox, srcMean: px.srcMean, L: px.L, H: px.H, NX: px.NX, NY: px.NY, mask: px.mask, ch: px.ch }, transfer);
     } catch (err) { self.postMessage({ type: 'prepError', id: d.id, message: String(err) }) }
     return;
   }

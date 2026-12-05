@@ -1,146 +1,298 @@
 'use strict';
-/* VOIE LACTÉE — point d'entrée */
+/* VOIE LACTÉE — point d'entrée : accueil, chargement, T0, édition, service worker */
 import { App } from './vl-app.js';
 import { UI } from './vl-ui.js';
 import { ExportKit } from './vl-export.js';
-import { buildStations, ordered, createWork } from './vl-core.js';
+import { buildStations, createWork, ordered, clamp } from './vl-core.js';
 
 const $ = id => document.getElementById(id);
-const $text = (id, v) => { const e = $(id); if (e) e.textContent = v };
-const cv = $('gl'), hud = $('hud');
-const app = new App(cv, hud);
+const params = new URLSearchParams(location.search);
+const EDIT = params.get('edit') === '1';
+const FORCE_T0 = params.get('t0') === '1';
+const STATE = params.get('state') || '';
+const TIER = params.get('tier') || '';
+if (/^T[0-3]$/.test(TIER)) { try { localStorage.setItem('vl-tier', TIER); } catch (e) {} }
+window.__vlErrors = [];
+addEventListener('error', e => window.__vlErrors.push('error: ' + e.message));
+addEventListener('unhandledrejection', e => window.__vlErrors.push('rejection: ' + (e.reason && e.reason.message || e.reason)));
+let soundChoice = false;
+let started = false;
+
+const app = new App($('gl'), $('hud'));
 window.app = app;
-const ui = new UI(app, (action, ...args) => {
-  if (action === 'mode') app.setMode(args[0]);
-  else if (action === 'layout') app.cycleLayout();
-  else if (action === 'panel') app.togglePanel(args[0]);
-  else if (action === 'quality') app.toggleQuality();
-  else if (action === 'rot') app.rotateActive(args[0]);
-  else if (action === 'spin') { app.spin = !app.spin; const bs = $('btnSpin'); if (bs) { bs.setAttribute('aria-pressed', app.spin ? 'true' : 'false'); bs.textContent = 'Auto ↻ : ' + (app.spin ? 'on' : 'off') } }
-  else if (action === 'audio') { app.audio.toggle() }
-  else if (action === 'del') { const w = args[0]; const i = app.works.indexOf(w); if (w.objectUrl) URL.revokeObjectURL(w.objectUrl); if (w.hiBuf) app.gl.gl?.deleteBuffer(w.hiBuf); if (w.loBuf) app.gl.gl?.deleteBuffer(w.loBuf); app.works.splice(i, 1); if (app.selected === w) app.selected = null; app.stations = buildStations(app.works, app.layout); app.gl.stations = app.stations; ui.renderUI() }
-  else if (action === 'order') { const [w, dir] = args; const i = app.works.indexOf(w), j = Math.max(0, Math.min(app.works.length - 1, i + (dir === 'up' ? -1 : 1))); app.works.splice(i, 1); app.works.splice(j, 0, w); app.stations = buildStations(app.works, app.layout); app.gl.stations = app.stations; ui.renderUI() }
-  else if (action === 'start') { enterGallery() }
-  else if (action === 'link') { importLink() }
-  else if (action === 'png') exportKit.png()
-  else if (action === 'save') exportKit.save()
-  else if (action === 'html') exportKit.html()
+
+const ui = new UI(app, {
+  enter: withSound => enterGallery(withSound),
+  t0: () => enterT0(true),
+  t0close: () => leaveT0(),
+  link: () => importLink(),
+  exportPng: () => exportKit.png(),
+  exportSave: () => exportKit.save()
 });
-
 const exportKit = new ExportKit(app, ui, app.load);
-ui.setAppRefs($('fps'), $('pcount'), $('chap'));
+app.ui = ui;
 
-app.onRedraw = (kind, data) => {
-  if (kind === 'frame') {
-    ui.drawMarkers(app.curVP(), app.cam);
-    const w = app.activeWork();
-    ui.updateNarrative(w, w ? w.focus : 0);
-    if (ui.fpsEl) ui.fpsEl.textContent = Math.round(app.fps);
-    if (ui.pcountEl) ui.pcountEl.textContent = Math.round(data.drawn).toLocaleString('fr-FR');
-    ui.drawHud({ fps: app.fps, p95: app.p95, tier: app.tierResolved, visible: data.visible, drawn: data.drawn, chapter: app.chapter });
-  } else if (kind === 'chapter') { ui.renderChapters(); ui.actTitle(ordered(app.works)[data]) }
-  else if (kind === 'panel') ui.togglePanel(data)
-  else if (kind === 'tier') { $text('btnQuality', 'Qualité : ' + { T0: 'essentiel', T1: 'léger', T2: 'équilibré', T3: 'haute' }[data] + ' · ' + data); localStorage.setItem('vl-tier', data); if (data === 'T0') showT0(); else exitT0() }
-  else if (kind === 'mode') { $text('btnMode', data === 'free' ? 'Visite guidée' : 'Mode libre'); const bm = $('btnMode'); if (bm) bm.setAttribute('aria-pressed', data === 'free' ? 'true' : 'false') }
-  else if (kind === 'select') { ui.renderEditor(); ui.renderWorksList() }
-  else if (kind === 'fly') { ui.toast('Vol vers ' + data.title) }
-  else if (kind === 'resize') { ui.drawMap() }
+app.onEvent = (kind, data) => {
+  if (kind === 'chapter') { ui.setChapter(data.index, data.work, data.act); updateActBar(data); }
+  else if (kind === 'frame') ui.updateFrame(data);
+  else if (kind === 'finale') ui.showFinale(data);
+  else if (kind === 'menu') { if (ui.menuOpen) ui.closeMenu(); else ui.openMenu(); }
+  else if (kind === 'escape') { if (ui.menuOpen) ui.closeMenu(); else if (ui.finaleOpen) ui.hideFinale(); else if (EDIT) document.body.classList.remove('editOpen'); }
+  else if (kind === 'sound') ui.syncSound(app.audio.enabled);
+  else if (kind === 'mode') ui.setMode(data);
+  else if (kind === 'quality') { const s = $('mQuality'); if (s) s.value = data; if (data !== 'auto') ui.toast('Qualité · ' + data); }
+  else if (kind === 'tier') { const s = $('mQuality'); if (s && app.qualityLock === null) s.value = 'auto'; if (started) ui.toast('Qualité · ' + ({ T0: 'essentiel', T1: 'léger', T2: 'équilibré', T3: 'haute' }[data] || data)); }
+  else if (kind === 't0') { if (!started && !TIER) enterT0(false); }
+  else if (kind === 'rebuilt') { refreshAfterEdit(); }
+  else if (kind === 'goto') { if (started) app.entered = true; }
 };
 
-function enterGallery() { const wl = $('welcome'); if (wl) wl.style.display = 'none'; document.body.classList.remove('welcome'); app.booed = true; app.stations = buildStations(app.works, app.layout); app.gl.stations = app.stations; ui.renderUI(); ui.toast('Visite guidée · défilez pour avancer') }
+function buildSnap(n) {
+  const track = $('snapTrack'); if (!track) return;
+  const count = Math.max(2, n + 1);
+  if (track.childElementCount === count) return;
+  track.innerHTML = '<div></div>'.repeat(count);
+}
 
 async function boot() {
+  const enter = $('wEnter'); if (enter) enter.setAttribute('disabled', '');
   try {
-    if (window.__VL_EMBED__) {
-      const e = window.__VL_EMBED__;
-      app.works = (e.works || []).map(w => createWork(w, null, null));
-      app.load.setWorks(app.works);
-      app.stations = buildStations(app.works, e.layout || 'free');
-      app.gl.stations = app.stations;
-      app.layout = e.layout || 'free';
-      app.mode = e.mode || 'tour';
-      app.chapter = Math.max(0, Math.min(app.works.length - 1, e.chapter || 0));
-      document.body.classList.remove('free');
-      $text('btnLayout', 'Disposition : ' + { emotion: 'émotions', free: 'libre', chrono: 'chronologique', artist: 'par artiste', movement: 'par mouvement' }[app.layout] || 'libre');
-      await app.gl.init();
-      $('wStart')?.removeAttribute('disabled');
-      ui.initFilters();
-      enterGallery();
-      window.scrollTo(0, chapterProgress(app.chapter, app.works.length) * Math.max(1, document.documentElement.scrollHeight - innerHeight));
-      ui.toast(app.works.length + ' œuvres · galerie autonome');
+    const n = await app.boot();
+    if (/^T[0-3]$/.test(TIER) && app.gl.gl) { app.setTier(TIER, true); document.body.classList.remove('t0'); }
+    buildSnap(app.n);
+    ui.build();
+    ui.setWelcomeReady();
+    if (!n) ui.toast('Aucune œuvre dans le manifeste');
+    if (FORCE_T0 || STATE === 't0') { enterT0(false); return; }
+    if (STATE && STATE !== 'welcome') {
+      try { await enterGallery(false, true); } catch (e) { window.__enterError = e && e.stack || String(e); console.error('état', e); }
+      if (STATE === 'mid') app.goToChapter(Math.floor(app.n / 2));
+      else if (STATE === 'menu') ui.openMenu();
+      else if (STATE === 'finale') { app.progress = 1; window.scrollTo(0, document.documentElement.scrollHeight); ui.showFinale(true); }
+      if (params.get('freeze') === '1') setTimeout(() => app.stop(), STATE === 'mid' ? 3400 : 2400);
       return;
     }
-    await app.boot();
-    $('wStart')?.removeAttribute('disabled');
-    ui.initFilters();
-    if (app.tierResolved === 'T0') { showT0(); return }
-    if (!app.gl || !app.gl.gl) { showT0(); return }
-    const first = ordered(app.works)[0]; if (first) app.load.ensureLow(first);
-    addEventListener('pointerdown', () => app.audio.arm(), { once: true });
-    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js', { scope: '/' }).catch(() => {}) }
-    ui.toast(app.works.length + ' œuvres · défilez pour visiter');
-  } catch (e) { console.error(e); ui.toast('Erreur de démarrage') }
-}
-boot();
-
-function showT0() {
-  document.body.classList.add('t0');
-  cv.style.display = 'none'; hud.style.display = 'none';
-  const t0Bar = $('t0Bar'); const t0Gallery = $('t0Gallery'); const t0Grid = $('t0Grid');
-  const t0Count = $('t0Count');
-  if (t0Bar) t0Bar.classList.add('visible');
-  if (t0Gallery) t0Gallery.classList.add('visible');
-  if (t0Count) t0Count.textContent = app.works.length + ' œuvres';
-  if (t0Grid) {
-    t0Grid.innerHTML = app.works.map((w, i) => {
-      const cls = (i === 0 ? 'selected' : '');
-      return '<div class="t0Card ' + cls + '" data-idx="' + i + '">' +
-        '<img src="' + esc(w.thumb || 'data:image/gif;base64,R0lGODlhAQABAAAAACw=') + '" alt="' + esc(w.title) + '">' +
-        '<div class="info"><b>' + esc(w.title) + '</b><span>' + esc(w.artist) + ' · ' + esc(w.year || '') + '</span><span>' + esc(w.actTitle || '') + ' · ' + esc(w.emotion || '') + '</span></div>' +
-        '</div>';
-    }).join('');
-    t0Grid.querySelectorAll('.t0Card').forEach((card, i) => {
-      card.onclick = () => {
-        t0Grid.querySelectorAll('.t0Card').forEach(c => c.classList.remove('selected'));
-        card.classList.add('selected');
-        const w = app.works[i];
-        app.selectWork(w);
-        ui.actTitle(w);
-        if (app.onRedraw) app.onRedraw('select', w);
-      };
-    });
+    if (!app.gl.gl || app.tierResolved === 'T0') { enterT0(false); return; }
+    startIntroStars();
+    if (EDIT) {
+      document.body.classList.add('edit');
+      enterGallery(false, true);
+      document.body.classList.add('editOpen');
+      ui.renderEditor();
+    }
+    if ('serviceWorker' in navigator) {
+      setTimeout(() => navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {}), 1200);
+    }
+  } catch (e) {
+    console.error(e);
+    ui.loading(false);
+    ui.toast('Le manifeste n’a pas pu être chargé.');
+    const meta = $('welcomeMeta'); if (meta) meta.textContent = 'Erreur · ' + (e && e.message ? e.message : String(e));
   }
-  const t0Close = $('t0Close'); if (t0Close) t0Close.onclick = exitT0;
-  ui.toast('Mode essentiel (T0) · galerie 2D · 60 fps');
 }
-function exitT0() {
+
+async function enterGallery(withSound, instant = false) {
+  if (started && app.entered) return;
+  const enter = $('wEnter');
+  if (enter) enter.setAttribute('disabled', '');
   document.body.classList.remove('t0');
-  const t0Bar = $('t0Bar'); const t0Gallery = $('t0Gallery');
-  if (t0Bar) t0Bar.classList.remove('visible');
-  if (t0Gallery) t0Gallery.classList.remove('visible');
-  cv.style.display = 'block'; hud.style.display = 'block';
-  if (app.gl && app.gl.gl) {
-    app.gl.setHidden(false);
-    app.paused = false;
-    app.lastFrame = performance.now();
-    if (!app.rafId) requestAnimationFrame(app._af);
+  if (!app.gl.gl) { enterT0(false); return; }
+  started = true;
+  document.body.classList.remove('welcome');
+  const wl0 = $('welcome'); if (wl0) wl0.classList.add('off');
+  ui.loading(true, 22);
+  soundChoice = !!withSound;
+  if (soundChoice) app.audio.enable();
+  const first = app.stations[0]?.w;
+  if (first) app.load.ensureLow(first);
+  const t0 = performance.now();
+  await new Promise(resolve => {
+    const tick = () => {
+      if ((first && first.loBuilt) || performance.now() - t0 > (instant ? 200 : 2400)) return resolve();
+      setTimeout(tick, 90);
+    };
+    tick();
+  });
+  ui.loading(true, 70);
+  app.start(soundChoice);
+  document.documentElement.style.overflow = '';
+  window.scrollTo(0, 0);
+  app.progress = 0; app.targetProgress = 0; app.chapter = 0;
+  const w = app.stations[0]?.w;
+  try {
+    if (w) {
+      ui.setChapter(0, w, app.actInfo(w.act));
+      app.audio.setAct(w.act, app._actIndex(w.act));
+    }
+  } catch (e) {
+    window.__enterError = e && e.stack || String(e);
+    console.error('entrée', e);
   }
-  ui.toast('Mode WebGL réactivé');
+  await new Promise(r => setTimeout(r, instant ? 80 : 380));
+  ui.loading(false);
+  document.documentElement.style.setProperty('--acc', app.actInfo(app.actId)?.color || '#c9d3ff');
+  window.setTimeout(() => { if (!started) return; const h = $('hint'); if (h && scrollY < 4) h.classList.add('on'); }, 6000);
+  addEventListener('scroll', () => { if (scrollY > 40) $('hint')?.classList.remove('on'); }, { passive: true, once: true });
+  ui.toast('Défilez pour traverser · M pour la carte', 3200);
+  updateSpacer();
+  if (EDIT) { document.body.classList.add('edit'); document.body.classList.add('editOpen'); ui.renderEditor(); }
 }
 
-function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
+/* — immersion : menu, mode dev, mode édition, mouvement — */
+(function immersiveUi() {
+  const body = document.body;
+  if (new URLSearchParams(location.search).get('edit') === '1') body.classList.add('edit');
+  const fabMenu = document.getElementById('fabMenu');
+  const tools = document.getElementById('tools');
+  if (fabMenu) fabMenu.addEventListener('click', () => body.classList.toggle('menu-open'));
+  if (tools) tools.addEventListener('click', e => { if (e.target.closest('button')) setTimeout(() => body.classList.remove('menu-open'), 120); });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') body.classList.remove('menu-open');
+    if ((e.key === 'p' || e.key === 'P') && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) body.classList.toggle('dev');
+  });
+  let t = 0;
+  const moving = () => { body.classList.add('moving'); clearTimeout(t); t = setTimeout(() => body.classList.remove('moving'), 700); };
+  addEventListener('scroll', moving, { passive: true });
+  addEventListener('wheel', moving, { passive: true });
+addEventListener('wheel', moving, { passive: true });
+  addEventListener('touchmove', moving, { passive: true });
+  const fabSound = document.getElementById('fabSound');
+  if (fabSound) fabSound.addEventListener('click', () => { const on = window.app.audio.toggle(); window.ui?.syncSound(on); });
+  })();
+
+/* — barre des actes + teinte — */
+let ACTS = [];
+fetch('./artworks/manifest.json').then(r => r.json()).then(m => {
+  ACTS = m.acts || [];
+  const bar = document.getElementById('actbar');
+  if (bar) { bar.textContent = ''; ACTS.forEach(() => bar.appendChild(document.createElement('i'))); }
+}).catch(() => {});
+function actIndexOfChapter(idx) {
+  const w = (app.works.filter(x => x.visible))[idx];
+  if (w && w.act) { const k = ACTS.findIndex(a => a.id === w.act); if (k >= 0) return k; }
+  let acc = 0; for (let k = 0; k < ACTS.length; k++) { acc += ACTS[k].count; if (idx < acc) return k; }
+  return Math.max(0, ACTS.length - 1);
+}
+function updateActBar(idx) {
+  if (!ACTS.length) return;
+  const k = actIndexOfChapter(idx);
+  const bar = document.getElementById('actbar');
+  if (bar) [...bar.children].forEach((el, i) => { el.className = i < k ? 'done' : i === k ? 'on' : ''; });
+  if (ACTS[k] && ACTS[k].color) document.documentElement.style.setProperty('--tint', ACTS[k].color);
+}
+
+/* — hauteur de scroll proportionnelle au nombre d'œuvres — */
+function updateSpacer() {
+  const sp = document.getElementById('spacer'); if (!sp) return;
+  const n = Math.max(1, app.works.filter(w => w.visible).length);
+  sp.style.height = (n * 100 + 100) + 'vh';
+  window.__updateSpacer = updateSpacer;
+}
+
+3b. Dans le fichier, trouve la fonction qui contient `kind === 'tier'` (vers la ligne 43). Dans cette même suite de `if / else if`, trouve la branche `kind === 'chapter'` (fais grep -n "'chapter'" scripts/vl-main.js). Ajoute `updateActBar(data);` comme DERNIÈRE instruction de cette branche. Si la branche n'existe pas, ajoute juste avant `else if (kind === 'tier')` :
+  else if (kind === 'chapter') { updateActBar(data); }
+  started = true;
+  ui.loading(false);
+  $('welcome')?.classList.add('off');
+  document.body.classList.remove('welcome');
+  document.body.classList.add('t0');
+  document.documentElement.style.overflow = '';
+  ui.showT0();
+  if (fromButton) ui.toast('Mode essentiel · images et récits');
+}
+
+function leaveT0() {
+  if (!app.gl.gl) { ui.toast('WebGL indisponible sur cet appareil · mode essentiel conservé'); return; }
+  document.body.classList.remove('t0');
+  $('welcome')?.classList.remove('off');
+  document.body.classList.add('welcome');
+  started = false;
+  ui.loading(false);
+}
+
+function refreshAfterEdit() {
+  buildSnap(app.n);
+  ui.build();
+  app.works = app.load.works;
+  ui.renderEditor();
+  if (started) {
+    const w = app.activeWork();
+    if (w) ui.setChapter(app.chapter, w, app.actInfo(w.act));
+  }
+}
+
+async function addImages(files) {
+  const list = [...files].filter(f => f && f.type.startsWith('image/')).slice(0, 150);
+  if (!list.length) { ui.toast('Aucune image valide'); return; }
+  ui.loading(true, 10);
+  let done = 0;
+  const added = [];
+  await Promise.all(list.map(file => new Promise(resolve => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const w = createWork({ id: 'import-' + Date.now() + '-' + added.length, title: file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '), source: file.name, license: 'Droits à vérifier', width: img.naturalWidth, height: img.naturalHeight }, img, file);
+      w.objectUrl = url; w.thumb = url; w.prev = url;
+      added.push(w); done++;
+      ui.loading(true, 10 + Math.round(done / list.length * 80));
+      resolve();
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(); };
+    img.src = url;
+  })));
+  if (!added.length) { ui.loading(false); ui.toast('Images illisibles'); return; }
+  added.forEach(w => app.works.push(w));
+  updateSpacer();
+  app.load.setWorks(app.works);
+  app.rebuild();
+  ui.build(); ui.loading(false);
+  app.goToChapter(app.works.length - 1);
+  ui.toast(added.length + ' œuvre(s) ajoutée(s)');
+}
 
 async function importLink() {
-  const url = prompt('URL directe d’image (CORS requis) :'); if (!url) return;
-  try { const r = await fetch(url, { mode: 'cors' }); if (!r.ok) throw new Error('HTTP ' + r.status); const b = await r.blob(); if (!b.type.startsWith('image/')) throw new Error('ce n’est pas une image'); const f = new File([b], decodeURIComponent(url.split('/').pop() || 'image.jpg'), { type: b.type }); await addImages([f]) } catch (err) { ui.toast('CORS refusé ou image indisponible') }
+  const url = prompt('URL directe d’une image (CORS requis) :');
+  if (!url) return;
+  try {
+    const r = await fetch(url, { mode: 'cors' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const b = await r.blob();
+    if (!b.type.startsWith('image/')) throw new Error('type');
+    const name = decodeURIComponent(url.split('/').pop() || 'image.jpg');
+    await addImages([new File([b], name, { type: b.type })]);
+  } catch (e) { ui.toast('Image refusée (CORS) ou indisponible'); }
 }
-async function addImages(files) {
-  const list = [...files].filter(f => f && f.type.startsWith('image/')).slice(0, Math.max(0, 150 - app.works.length));
-  if (!list.length) { ui.toast('Aucune image valide'); return }
-  ui.loading(true, 0);
-  await Promise.all(list.map(f => new Promise(res => { const url = URL.createObjectURL(f), img = new Image(); img.onload = () => { const w = createWork({ title: f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '), source: f.name }, img, f); w.objectUrl = url; app.works.push(w); res(w) }; img.onerror = () => { URL.revokeObjectURL(url); ui.toast('Image illisible : ' + f.name); res(null) }; img.src = url })));
-  app.stations = buildStations(app.works, app.layout); app.gl.stations = app.stations;
-  ui.loading(false); ui.renderUI(); ui.toast(list.length + ' œuvre(s) ajoutée(s)')
+
+$('fileInput')?.addEventListener('change', e => { addImages(e.target.files); e.target.value = ''; });
+$('projectInput')?.addEventListener('change', e => exportKit.loadProject(e));
+
+function startIntroStars() {
+  const c = $('introStars'); if (!c) return;
+  const ctx = c.getContext('2d');
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const resize = () => { c.width = Math.round(innerWidth * dpr); c.height = Math.round(innerHeight * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  resize();
+  const dots = Array.from({ length: Math.min(230, Math.round(innerWidth * innerHeight / 6500)) }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 1.1 + .25, p: Math.random() * Math.PI * 2, s: .3 + Math.random() * .8 }));
+  let raf = 0, last = 0;
+  const draw = now => {
+    if (!$('welcome') || $('welcome').classList.contains('off')) return;
+    if (now - last < 50) { raf = requestAnimationFrame(draw); return; }
+    last = now;
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const d of dots) {
+      const a = REDUCED ? .35 : .22 + .3 * (0.5 + 0.5 * Math.sin(now * 0.0006 * d.s + d.p));
+      ctx.globalAlpha = a; ctx.fillStyle = '#dfe4ff';
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(draw);
+  };
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  raf = requestAnimationFrame(draw);
+  addEventListener('resize', resize, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); } });
 }
-const fi = $('fileInput'); if (fi) fi.onchange = e => { addImages(e.target.files); e.target.value = '' }
-const pi = $('projectInput'); if (pi) pi.onchange = e => exportKit.loadProject(e)
+
+window.__vlEnter = (withSound = false) => enterGallery(!!withSound, true);
+window.__vlState = () => ({ started, entered: app.entered, works: app.works.length, n: app.n, tier: app.tierResolved, chapter: app.chapter, loading: $('loading')?.classList.contains('on'), welcome: document.body.classList.contains('welcome'), error: window.__enterError || null });
+boot();

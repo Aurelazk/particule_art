@@ -1,0 +1,462 @@
+{
+  "24-vocation": {
+    "narrative": "Dans une pièce sombre, un faisceau de lumière traverse la fenêtre et vient toucher des hommes attablés.",
+    "story": "Le Caravage, 1599–1600. San Luigi dei Francesi, Rome. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "35-cene": {
+    "narrative": "Les apôtres réagissent autour du Christ au moment où il annonce la trahison.",
+    "story": "Léonard de Vinci, 1495–1498. Santa Maria delle Grazie, Milan. Fin du Moyen Âge · Renaissance naissante. "
+  },
+  "37-ecole": {
+    "narrative": "Platon et Aristote occupent le centre d'une architecture immense, entourés de philosophes et de géomètres.",
+    "story": "Raphaël, 1509–1511. Musées du Vatican. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "38-adam": {
+    "narrative": "Dieu et Adam se font face, leurs doigts presque joints, dans l'instant de la création.",
+    "story": "Michel-Ange, c. 1511. Chapelle Sixtine, Vatican. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "69-jugement-bosch": {
+    "narrative": "Au Jugement dernier, les corps se soulèvent tandis que les damnés sont entraînés vers des châtiments inventés avec une précision cruelle. Bosch peint la peur médiévale...",
+    "story": "Jérôme Bosch, vers 1504. Musée du Prado, Madrid. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "70-triomphe-mort": {
+    "narrative": "Une armée de squelettes traverse un paysage desséché. Rois, paysans et amants sont emportés dans la même danse. Bruegel ne menace pas : il constate, avec une lucidité ...",
+    "story": "Pieter Bruegel l'Ancien, vers 1562. Musée du Prado, Madrid. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "71-lamentation-giotto": {
+    "narrative": "Le Christ descendu de la croix repose dans les bras des siens. Les anges se déchirent le ciel. Giotto donne au deuil une épaisseur humaine nouvelle, presque tactile.",
+    "story": "Giotto di Bondone, vers 1305. Chapelle des Scrovegni, Padoue. Fin du Moyen Âge · Renaissance naissante. "
+  },
+  "72-christ-mort-mantegna": {
+    "narrative": "Le corps est vu en raccourci, pieds vers nous. La douleur des proches se tait devant cette géométrie terrible. Mantegna place le spectateur au bord du tombeau.",
+    "story": "Andrea Mantegna, vers 1501. Pinacothèque de Brera, Milan. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "74-christ-mort-holbein": {
+    "narrative": "Le corps repose dans un caveau étroit, les mains croisées. Holbein ne glorifie rien : il regarde la mort en face, avec la même précision qu'un portrait de courtisan.",
+    "story": "Hans Holbein le Jeune, 1521. Musée d'Art de Bâle. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "06-perle": {
+    "narrative": "Une jeune fille se tourne vers nous, lèvres entrouvertes, une perle accrochée à l'oreille.",
+    "story": "Johannes Vermeer, c. 1665. Mauritshuis, La Haye. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "07-baiser": {
+    "narrative": "Deux amants se fondent sous un manteau d'or, dans un baiser devenu icône.",
+    "story": "Gustav Klimt, 1907–1908. Belvédère, Vienne. XXe siècle.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "11-venus": {
+    "narrative": "Vénus arrive sur une coquille, poussée par le souffle du vent, tandis qu'une nymphe s'empresse de l'envelopper.",
+    "story": "Sandro Botticelli, c. 1485. Galerie des Offices, Florence. Fin du Moyen Âge · Renaissance naissante. "
+  },
+  "39-printemps": {
+    "narrative": "Dans un bosquet clair, Vénus préside aux jeux des Heures et des Grâces.",
+    "story": "Sandro Botticelli, c. 1480. Galerie des Offices, Florence. Fin du Moyen Âge · Renaissance naissante. "
+  },
+  "43-arnolfini": {
+    "narrative": "Dans une chambre étroite, un homme et une femme se tiennent main dans main, entourés d'objets minutieusement peints : miroir, chaussures, chien, luminaire.",
+    "story": "Jan van Eyck, 1434. National Gallery, Londres. Fin du Moyen Âge · Renaissance naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "48-odalisque": {
+    "narrative": "Une femme étendue, le dos tourné, règne sur un intérieur orientalisant de tissus et d'objets.",
+    "story": "Jean-Auguste-Dominique Ingres, 1814. Musée du Louvre, Paris. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "50-olympia": {
+    "narrative": "Une jeune femme nue regarde frontalement le spectateur, allongée sur un divan, tandis qu'une servante lui tend des fleurs.",
+    "story": "Édouard Manet, 1863. Musée d'Orsay, Paris. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "51-dejeuner": {
+    "narrative": "Dans une clairière, deux hommes vêtus discutent avec une femme nue qui les regarde ; une autre se baigne plus loin.",
+    "story": "Édouard Manet, 1863. Musée d'Orsay, Paris. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "56-adele": {
+    "narrative": "Assise dans un fauteuil d'or, Adèle Bloch-Bauer regarde avec une assurance tranquille.",
+    "story": "Gustav Klimt, 1907. Neue Galerie, New York. XXe siècle.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "76-judith-klimt": {
+    "narrative": "Judith tient la tête d'Holopherne, le regard assuré. L'or et les motifs charnels font de la violence un vertige. Klimt transforme la terreur en une icône sensuelle.",
+    "story": "Gustav Klimt, 1901. Belvédère, Vienne. XXe siècle.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "77-escarpolette": {
+    "narrative": "Une jeune femme s'envole sur une balançoire tandis qu'un homme l'observe dans les arbres. La lumière verte et rose dit l'instant suspendu du désir, avant même le geste.",
+    "story": "Jean-Honoré Fragonard, 1767. Wallace Collection, Londres. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "78-amour-sacre-profane": {
+    "narrative": "Deux femmes accompagnent un jeune musicien : l'une nue, l'autre vêtue. Titien ne tranche pas entre le corps et l'âme; il les fait converser dans une même lumière dorée.",
+    "story": "Titien, 1514. Galerie Borghèse, Rome. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "79-naissance-venus-bouguereau": {
+    "narrative": "Des nymphes portent Vénus sur un coquillage, dans une lumière laiteuse. Bouguereau donne au mythe une douceur almost maternelle : la beauté arrive déjà paisible.",
+    "story": "William-Adolphe Bouguereau, 1879. Musée d'Orsay, Paris. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "80-beata-beatrix": {
+    "narrative": "Beatrix est assise, les yeux fermés, tandis qu'un oiseau rouge dépose une fleur. Rossetti peint l'amour comme une vision intérieure, entre extase et pressentiment de l...",
+    "story": "Dante Gabriel Rossetti, c. 1864–1870. Tate Britain, Londres. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "82-venus-cabanel": {
+    "narrative": "Vénus s'étend sur les flots, abandonnée au regard. La perfection du corps devient une surface lisse, presque irréelle. Cabanel incarne le rêve de beauté du XIXe siècle.",
+    "story": "Alexandre Cabanel, 1863. Musée d'Orsay, Paris. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "09-joconde": {
+    "narrative": "Un visage, un sourire énigmatique, un paysage brumeux qui semble respirer.",
+    "story": "Léonard de Vinci, c. 1503–1519. Musée du Louvre, Paris. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "13-ronde-nuit": {
+    "narrative": "La milice d'Amsterdam s'ébranle dans la pénombre, entre portraits nets et ombres profondes.",
+    "story": "Rembrandt, 1642. Rijksmuseum, Amsterdam. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "33-anatomie": {
+    "narrative": "Des hommes se pressent autour d'un corps allongé, tandis que le docteur Tulp lève un scalpel.",
+    "story": "Rembrandt, 1632. Mauritshuis, La Haye. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "36-hermine": {
+    "narrative": "Une jeune femme tient un hermine blanc contre elle, dans une pièce presque noire.",
+    "story": "Léonard de Vinci, c. 1489–1490. Musée national, Cracovie. Fin du Moyen Âge · Renaissance naissante. "
+  },
+  "44-ambassadeurs": {
+    "narrative": "Deux hommes debout, richement vêtus, sont entourés d'instruments de musique, de livres et de globes.",
+    "story": "Hans Holbein le Jeune, 1533. National Gallery, Londres. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "45-menines": {
+    "narrative": "L'infante entourée de ses suivantes regarde vers nous, tandis que Vélasquez se peint au chevalet.",
+    "story": "Diego Vélasquez, 1656. Musée du Prado, Madrid. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "55-madamex": {
+    "narrative": "Une femme en robe noire se tient de profil, un bras posé sur une table, le regard détourné.",
+    "story": "John Singer Sargent, 1883–1884. Metropolitan Museum of Art. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "66-persan": {
+    "narrative": "Sur une page du Shahnameh, le roi Kayomars trône parmi ses courtisans en aplats colorés.",
+    "story": "École persane (à vérifier), à vérifier. Collection Aga Khan. époque à vérifier.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "67-moghol": {
+    "narrative": "Manohar représente Shah Jahan, le souverain moghol, assis sur le trône du Paon dans un appareil de pourpre et d'or.",
+    "story": "Manohar, 1628–1640. musée inconnu. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "68-ottoman": {
+    "narrative": "Soliman le Magnifique reçoit Isabelle Jagiellon et son jeune fils Sigismond dans une scène de cour ottomane.",
+    "story": "École ottomane, vers 1558. musée inconnu. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "83-sacre-napoleon": {
+    "narrative": "Devant une assemblée immense, Napoléon se couronne lui-même. David compose la scène comme un mouvement de foule. Le pouvoir se donne ici en spectacle, sous les lampes ...",
+    "story": "Jacques-Louis David, 1805–1807. Musée du Louvre, Paris. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "85-philippe-iv": {
+    "narrative": "Le roi se tient debout, vêtu de noir et d'argent, dans une lumière sobre. Vélasquez ne flatte guère : il peint le poids d'un règne sur un visage fatigué.",
+    "story": "Diego Vélasquez, c. 1631–1635. National Gallery, Londres. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "86-louis-xiv": {
+    "narrative": "Le roi apparaît drapé de bleu et d'or, jambes gainées, regard assuré. Rigaud codifie l'image du monarque absolu : la gloire devient une posture, presque un décor.",
+    "story": "Hyacinthe Rigaud, 1701. Musée du Louvre, Paris. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "87-henri-viii": {
+    "narrative": "Le roi occupe tout le cadre, épaules massives, regard de côté. Holbein rend la puissance par la seule présence physique. Le détail superflue disparaît devant l'autorité.",
+    "story": "Hans Holbein le Jeune, c. 1537. Musée national, Madrid. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "88-sardanapale": {
+    "narrative": "Sur un lit immense, le roi assiste au massacre de ses femmes et de ses chevaux. Delacroix peint la extravagance du pouvoir comme une scène de théâtre rouge et or.",
+    "story": "Eugène Delacroix, 1827. Musée du Louvre, Paris. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "14-liberte": {
+    "narrative": "Une femme nue guide le peuple enjambant les corps, drapeau au vent.",
+    "story": "Eugène Delacroix, 1830. Musée du Louvre, Paris. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "21-gauguin": {
+    "narrative": "De droite à gauche, la vie se déroule : l'enfance, la jeunesse, la maturité, la vieillesse.",
+    "story": "Paul Gauguin, 1897–1898. Museum of Fine Arts, Boston. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "47-marat": {
+    "narrative": "Marat gît dans sa baignoire, une lettre à la main, le cou traversé par une plaie.",
+    "story": "Jacques-Louis David, 1793. Musées royaux des Beaux-Arts, Bruxelles. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "49-radeau": {
+    "narrative": "Sur un radeau dérivant, des corps s'entassent, certains déjà morts, d'autres hurlent vers un navire lointain.",
+    "story": "Théodore Géricault, 1819. Musée du Louvre, Paris. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "52-ornans": {
+    "narrative": "Une foule de villageois se rassemble autour d'une tombe ouverte, dans une plaine austère.",
+    "story": "Gustave Courbet, 1849–1850. Musée d'Orsay, Paris. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "84-serment-horaces": {
+    "narrative": "Trois frères lèvent la main et jurent de défendre Rome, tandis que les femmes s'effondrent. David fait de l'honneur public un geste géométrique et du sacrifice une obl...",
+    "story": "Jacques-Louis David, 1784. Musée du Louvre, Paris. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "90-bateliers-volga": {
+    "narrative": "Une file d'hommes tire un navire sur la berge, courbés sous l'effort. Repin ne crie pas : la fatigue collective suffit. La rivière immense rend le labeur plus silencie...",
+    "story": "Ilya Repin, c. 1870–1873. Musée russe, Saint-Pétersbourg. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "91-wagon-troisieme": {
+    "narrative": "Dans un compartiment étroit, des corps s'entassent, endormis ou résignés. Daumier trouve dans la vie quotidienne la dignité d'un sujet historique, sans héros déclaré.",
+    "story": "Honoré Daumier, c. 1856–1858. Musée d'Orsay, Paris. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "16-mai": {
+    "narrative": "Face au mur, un homme ouvre les bras dans un geste désespéré.",
+    "story": "Francisco de Goya, 1814. Musée du Prado, Madrid. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "73-saturne-goya": {
+    "narrative": "Dans l'obscurité, un titan dévore son enfant. Goya peint la folie du temps et du pouvoir sans détour. L'image reste insupportable parce qu'elle refuse toute consolation.",
+    "story": "Francisco de Goya, 1819–1823. Musée du Prado, Madrid. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "89-massacre-scio": {
+    "narrative": "Des habitants de Chios sont rassemblés, blessés, livrés aux soldats. Delacroix transpose l'événement en une foule douloureuse où la Lumière n'éclaire que l'injustice.",
+    "story": "Eugène Delacroix, 1824. Musée du Louvre, Paris. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "94-apotheose-guerre": {
+    "narrative": "Un amas de crânes s'élève sous un ciel vide. Vereshchagin, qui avait vu la guerre, refuse la gloire : il dresse un monument à la seule humiliation des corps.",
+    "story": "Vassili Vereshchagin, 1871. Musée d'Art de Tver. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "95-gassed": {
+    "narrative": "Des soldats aveuglés par le gaz avancent en se tenant, dans une lumière jaune irréelle. Sargent choisit la retenue : l'horreur tient dans la file des corps et le silence.",
+    "story": "John Singer Sargent, 1918–1919. Imperial War Museum, Londres. XXe siècle.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "96-horreurs-guerre": {
+    "narrative": "Mars entraîne une ville dans la ruine tandis que des corps sont piétinés. Rubens met toute sa puissance de composition au service d'une dénonciation violente.",
+    "story": "Pierre Paul Rubens, 1638. National Gallery, Londres. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "97-execution-maximilien": {
+    "narrative": "Le peloton fait face à un homme et à ses proches, murs blancs derrière eux. Manet supprime le pathos héroïque : il ne reste que la lumière plate d'un moment irréversible.",
+    "story": "Édouard Manet, 1867–1869. Musée d'Art de Mannheim. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "98-jeune-martyre": {
+    "narrative": "Une jeune femme gît sur le sable, libérée de ses liens. Delaroche peint une mort sans emphase, presque tendre, où l'émotion tient à la pâleur du visage.",
+    "story": "Paul Delaroche, 1855. Musée du Louvre, Paris. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "99-pollice-verso": {
+    "narrative": "Dans l'arène, des spectateurs lèvent le pouce vers le bas tandis qu'un gladiateur attend. Gérôme donne à la cruauté romaine la précision d'une scène de genre.",
+    "story": "Jean-Léon Gérôme, 1872. Phoenix Art Museum. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "08-cri": {
+    "narrative": "Un visage sans bouche hurle devant un ciel rouge qui se déchire.",
+    "story": "Edvard Munch, 1893. Musée national, Oslo. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "23-ophelie": {
+    "narrative": "Un drame silencieux se déroule dans une forêt antique. Une jeune femme marche vers une destinée inconnue, les yeux levés vers le ciel.",
+    "story": "John Everett Millais, 1851–1852. Tate Britain, Londres. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "26-corbeaux": {
+    "narrative": "Un champ de blé ondule sous un ciel bleu-noir traversé de corbeaux.",
+    "story": "Vincent van Gogh, 1890. Van Gogh Museum, Amsterdam. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "27-pommes": {
+    "narrative": "Autour d'une table basse, une famille paysanne mange dans la lumière d'une lampe.",
+    "story": "Vincent van Gogh, 1885. Van Gogh Museum, Amsterdam. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "28-gachet": {
+    "narrative": "Le docteur est assis, une fleur à la main, le visage pâle dans un habit bleu.",
+    "story": "Vincent van Gogh, 1890. Collection privée / Musée Van Gogh. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "34-fils": {
+    "narrative": "On s arrete devant labsense. Le silence prend la place du récit, lentement.",
+    "story": "Rembrandt, c. 1661–1669. Musée de l’Ermitage, Saint-Pétersbourg. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "53-angelus": {
+    "narrative": "Dans un champ crépusculaire, un homme et une femme s'arrêtent, tête baissée, au son de la cloche.",
+    "story": "Jean-François Millet, 1857–1859. Musée d'Orsay, Paris. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "57-mort": {
+    "narrative": "Une jeune fille se blottit contre une figure sombre qui l'enlace.",
+    "story": "Egon Schiele, 1915. Belvédère, Vienne. XXe siècle.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "101-ile-morts": {
+    "narrative": "Une barque se dirige vers un îlot rocheux où veillent des cyprès noirs. Böcklin invente une image de la mort comme voyage, calme et irrévocable.",
+    "story": "Arnold Böcklin, 1880. Musée d'Art de Bâle. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "105-sorrow": {
+    "narrative": "Une femme est assise, tête dans les mains, près d'un arbre nu. Van Gogh dessine la tristesse avant les couleurs éclatantes : le trait suffit à dire l'épuisement.",
+    "story": "Vincent van Gogh, 1882. Musée Van Gogh, Amsterdam. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "109-vieil-homme": {
+    "narrative": "Un vieil homme se cache le visage dans ses mains. Les bleus violents et les jaunes fiévreux entourent une douleur sans récit, offerte dans sa seule posture.",
+    "story": "Vincent van Gogh, 1890. Musée Van Gogh, Amsterdam. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "01b-nuit-rhone": {
+    "narrative": "Avant Saint-Rémy, Arles offre à Van Gogh une autre nuit : le fleuve, les lampes, le reflet des quais.",
+    "story": "Vincent van Gogh, 1888. Musée d'Orsay, Paris. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "54-whistler": {
+    "narrative": "Une vieille femme est assise de profil dans une pièce presque monochrome.",
+    "story": "James Abbott McNeill Whistler, 1871. Musée d'Orsay, Paris. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "03-autoportrait": {
+    "narrative": "Van Gogh se peint le regard perçant, les traits rongés par des touches courtes et tourmentées.",
+    "story": "Vincent van Gogh, 1889. Musée d'Orsay, Paris. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "05-nympheas": {
+    "narrative": "La surface de l'étang devient un miroir où se confondent le ciel, les nuages et les feuilles flottantes.",
+    "story": "Claude Monet, 1916. Art Institute of Chicago. XXe siècle.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "15-voyageur": {
+    "narrative": "De dos, un homme se tient sur un rocher et domine une étendue de brume.",
+    "story": "Caspar David Friedrich, c. 1818. Kunsthalle, Hambourg. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "25-chambre": {
+    "narrative": "Une chambre jaune, deux chaises, un lit : Van Gogh peint le repos à Arles.",
+    "story": "Vincent van Gogh, 1888. Van Gogh Museum, Amsterdam. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "29-gare": {
+    "narrative": "Sous la verrière de la gare, la fumée des locomotives se mêle à la lumière.",
+    "story": "Claude Monet, 1877. Musée d'Orsay, Paris. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "32-delft": {
+    "narrative": "La ville se déploie sous un ciel chargé, ses toits rouges et ses tours réfléchis dans l'eau.",
+    "story": "Johannes Vermeer, c. 1660–1661. Mauritshuis, La Haye. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "46-tolede": {
+    "narrative": "La ville s'élance en collines tourmentées sous un ciel vert-de-gris orageux.",
+    "story": "El Greco, c. 1596–1600. Metropolitan Museum of Art. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "106-melencolia": {
+    "narrative": "Une figure ailée est assise, entourée d'outils et d'un chien endormi. Dürer donne une forme à l'inquiétude de l'esprit qui sait trop et ne peut agir.",
+    "story": "Albrecht Dürer, 1514. Musée des Beaux-Arts, Leipzig. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "107-moine-mer": {
+    "narrative": "Un moine minuscule se tient devant une mer grise et un ciel sans contour. Friedrich efface les repères : le paysage devient l'espace d'un vertige intérieur.",
+    "story": "Caspar David Friedrich, c. 1808–1810. Nationalgalerie, Berlin. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "108-melancholie-munch": {
+    "narrative": "Un homme est assis, la tête dans la main, sur un rocher bleu. Munch réduit le paysage à quelques bandes de couleur : la tristesse devient une structure.",
+    "story": "Edvard Munch, 1892. Musée national, Oslo. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "110-interieur-hammershoi": {
+    "narrative": "Une pièce presque vide, une femme de dos, une lumière grise venant d'une fenêtre. Hammershøi peint le silence domestique comme un état de suspension.",
+    "story": "Vilhelm Hammershøi, c. 1900. Musée national, Copenhague. XXe siècle.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "01-nuit-etoilee": {
+    "narrative": "Van Gogh peint cette nuit depuis sa chambre de Saint-Rémy : le ciel bouillonne, les étoiles pulsent, le cyprès monte comme une flamme noire.",
+    "story": "Vincent van Gogh, 1889. MoMA, New York. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "22-rousseau": {
+    "narrative": "Sous des feuillages d'un vert dense, un tigre et un taureau s'affrontent au milieu de fleurs immenses.",
+    "story": "Henri Rousseau, 1891. Cleveland Museum of Art. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "40-jardin": {
+    "narrative": "Trois volets déroulent le Paradis, le péché et l'Enfer en une foule minuscule.",
+    "story": "Jérôme Bosch, c. 1490–1510. Musée du Prado, Madrid. Fin du Moyen Âge · Renaissance naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "42-babel": {
+    "narrative": "Une tour spirale monte au-dessus d'une ville portuaire, minuscule et grouillante.",
+    "story": "Pieter Bruegel l’Ancien, 1563. Kunsthistorisches Museum, Vienne. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "58-composition": {
+    "narrative": "Des taches, des traits et des cercles se croisent : Kandinsky veut peindre comme on compose une musique.",
+    "story": "Vassily Kandinsky, 1913. Musée national d’Art, Moscou. XXe siècle.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "59-carre": {
+    "narrative": "Un carré dominant l espace. Au centre, un regard qui émerveille sans chercher de signification.",
+    "story": "Kazimir Malevitch, 1915. Galerie Tretiakov, Moscou. XXe siècle.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "112-cauchemar": {
+    "narrative": "Un cavalier de cauchemar pèse sur une dormeuse tandis qu'une tête de cheval surgit dans l'ombre. Fuseli peint l'angoisse nocturne comme une arrivée physique.",
+    "story": "Henry Fuseli, 1781. Detroit Institute of Arts. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "113-reve-rousseau": {
+    "narrative": "Une femme repose dans une jungle verte peuplée de fleurs et d'animaux. Rousseau construit un rêve sans perspective savante, d'une netteté qui rend l'étrange crédible.",
+    "story": "Henri Rousseau, 1910. Museum of Modern Art, New York. XXe siècle.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "114-cyclope-redon": {
+    "narrative": "Un œil unique s'élève au-dessus d'un paysage de fleurs. Redon fait du monstre une apparition presque douce, née de la seule couleur.",
+    "story": "Odilon Redon, c. 1910. Musée d'Orsay, Paris. XXe siècle.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "115-ancient-days": {
+    "narrative": "Un vieillard se penche depuis un disque de lumière et trace un cercle avec un compas. Blake donne à la création la forme d'un geste géométrique et solennel.",
+    "story": "William Blake, c. 1794. Tate Britain, Londres. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "02-tournesols": {
+    "narrative": "Des fleurs coupées, posées dans un vase, et pourtant tout brûle.",
+    "story": "Vincent van Gogh, 1888. National Gallery, Londres. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "18-baigneuses": {
+    "narrative": "Des corps monumentaux s'installent sous les arbres, au bord d'une rivière.",
+    "story": "Paul Cézanne, 1906. Philadelphia Museum of Art. XXe siècle.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "31-laitiere": {
+    "narrative": "Une servante verse du lait dans un bol, debout devant une fenêtre.",
+    "story": "Johannes Vermeer, c. 1658–1661. Rijksmuseum, Amsterdam. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "12-grande-jatte": {
+    "narrative": "Des promeneurs immobiles peuplent une rive verdoyante, composée de milliers de points de couleur.",
+    "story": "Georges Seurat, 1884–1886. Art Institute of Chicago. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "19-moulin": {
+    "narrative": "Sous les acacias, la foule danse, bavarde et rit dans la lumière tachetée.",
+    "story": "Pierre-Auguste Renoir, 1876. Musée d'Orsay, Paris. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "20-danse": {
+    "narrative": "Dans un studio sobre, les danseuses ajustent leur collant, attendent, s'étirent.",
+    "story": "Edgar Degas, c. 1874. Musée d'Orsay, Paris. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "30-ombrelle": {
+    "narrative": "Sur une colline ventée, une femme se tient sous une ombrelle, son fils à ses pieds.",
+    "story": "Claude Monet, 1875. National Gallery of Art, Washington. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "41-chasseurs": {
+    "narrative": "Des chasseurs rentrent en file dans un paysage de neige, chiens à leurs côtés.",
+    "story": "Pieter Bruegel l’Ancien, 1565. Kunsthistorisches Museum, Vienne. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "60-joueurs": {
+    "narrative": "Deux paysans sont assis face à face, une bouteille entre eux, les mains posées sur la table.",
+    "story": "Paul Cézanne, 1890–1895. Metropolitan Museum of Art. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "62-danse": {
+    "narrative": "Cinq danseurs nus forment un cercle sur un fond bleu et vert.",
+    "story": "Henri Matisse, 1910. Museum of Modern Art, New York. XXe siècle.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "64-shower": {
+    "narrative": "La pluie tombe en traits fins sur un pont enjambant la Sumida; des passagers se hâtent sous des parapluies.",
+    "story": "Utagawa Hiroshige, 1857. Metropolitan Museum of Art. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "65-qingming": {
+    "narrative": "Un long rouleau déroule les berges d'une rivière animée : ponts, boutiques, barques, foules et charrettes.",
+    "story": "Zhang Zeduan, XIIe siècle (à vérifier). Palais impérial, Pékin. époque à vérifier.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "116-danse-noces": {
+    "narrative": "Des paysans dansent en plein air, lourds et joyeux, dans un mouvement de foule. Bruegel observe la fête populaire avec tendresse et sans ironie.",
+    "story": "Pieter Bruegel l'Ancien, c. 1566. Detroit Institute of Arts. Renaissance · Baroque.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "117-baignade-asnieres": {
+    "narrative": "Par une chaude journée, des ouvriers se baignent à la Seine. Seurat transforme la scène en une mosaïque de lumière où la joie reste discrète.",
+    "story": "Georges Seurat, 1884. National Gallery, Londres. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "118-bord-mer-sorolla": {
+    "narrative": "Des enfants jouent dans l'eau peu profonde, dans une lumière blanche et salée. Sorolla fixe l'instant lumineux de l'été avec une liberté de touche presque photographique.",
+    "story": "Joaquín Sorolla, 1908. musée inconnu. XXe siècle.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "04-impression": {
+    "narrative": "Le port du Havre à l'aube : quelques silhouettes de bateaux, des mâts à peine tracés, un soleil orange suspendu dans la brume.",
+    "story": "Claude Monet, 1872. Musée Marmottan Monet, Paris. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "10-vague": {
+    "narrative": "Une vague immense soulève des doigts d'écume et menace trois barques minuscules.",
+    "story": "Katsushika Hokusai, c. 1831. Metropolitan Museum of Art. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "17-pluie": {
+    "narrative": "Un train traverse un pont dans la pluie, enveloppé de vapeur et de lumière jaune.",
+    "story": "J. M. W. Turner, 1844. Bibliothèque universitaire KU Leuven. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "61-saintevictoire": {
+    "narrative": "La montagne se dresse au-dessus des toits et des arbres, ses pentes construites par des touches bleues, vertes et ocre.",
+    "story": "Paul Cézanne, 1897. Scottish National Gallery. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "63-fuji": {
+    "narrative": "Le Fuji monte, rouge et net, au-dessus d'une forêt bleue, dans un ciel encore chargé de nuages.",
+    "story": "Katsushika Hokusai, c. 1830–1832. Metropolitan Museum of Art. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "121-temeraire": {
+    "narrative": "Un vieux vaisseau, noir et rouge, est tiré vers le chantier de démolition par une remorqueur minuscule. Turner fait du crépuscule une élégie.",
+    "story": "J. M. W. Turner, 1839. National Gallery, Londres. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "122-tempete-neige": {
+    "narrative": "Un navire disparaît dans un tourbillon de neige et de vapeur. Turner dissout la forme dans l'élément : la mer devient une force sans visage.",
+    "story": "J. M. W. Turner, 1842. Tate Britain, Londres. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "123-chariot-foin": {
+    "narrative": "Un charrette s'enfonce dans un chemin boueux, sous un ciel d'orage. Constable rend la campagne anglaise avec une tendresse attentive aux moindres nuances.",
+    "story": "John Constable, 1821. National Gallery, Londres. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "124-oxbow": {
+    "narrative": "Depuis une hauteur, une rivière se courbe entre forêt sauvage et champs cultivés. Cole tient ensemble deux visages de l'Amérique : la nature et l'œuvre humaine.",
+    "story": "Thomas Cole, 1836. Metropolitan Museum of Art. Lumières · Romantisme.  L œuvre s inscrit dans son contexte historique et artistique."
+  },
+  "125-sierra-nevada": {
+    "narrative": "Un lac reflète des montagnes enneigées dans une lumière dorée. Bierstadt compose un paysage ample, presque sacré, à la mesure du continent.",
+    "story": "Albert Bierstadt, 1868. Smithsonian American Art Museum. Modernité naissante.  L œuvre s inscrit dans son contexte historique et artistique."
+  }
+}
