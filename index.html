@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="fr">
+  <button id="wEnter">Entrer <svg viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6"/></svg></button>
 <head>
+<nav id="actbar" class="ui" aria-label="Progression par acte"></nav>
+  <div id="tint" aria-hidden="true"></div>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
@@ -17,6 +20,11 @@
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
   --safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px);
+  body:not(.edit) .editonly{display:none}
+  @property --tint{syntax:"<color>";inherits:true;initial-value:#000000}
+:root{--tint:#000000;transition:--tint 2s ease}
+#tint{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--tint) 14%,transparent),transparent 72%)}
+body.hide #tint,body.t0 #tint{display:none}
 }
 *{box-sizing:border-box}
 html{background:#000;scroll-behavior:auto;scroll-snap-type:y proximity;overscroll-behavior-y:none}
@@ -236,184 +244,3 @@ body.t0 #t0Gallery{display:block}
   *{animation:none!important;transition-duration:.001s!important}
   html{scroll-snap-type:none}
 }
-<style id="immersive">
-/* — éléments cachés par défaut (le JS les utilise encore) — */
-#progress,#hint,#readout,#top .brand small{display:none!important}
-body.dev #readout{display:block!important}
-#tools{display:none}
-#top{pointer-events:none}
-#top .brand{pointer-events:auto;font-size:11px;letter-spacing:.42em;opacity:.7}
-/* — menu plein écran — */
-body.menu-open #tools{display:flex;position:fixed;inset:0;z-index:30;flex-direction:column;align-items:center;justify-content:center;gap:20px;max-width:none;background:rgba(2,3,8,.86);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-body.menu-open #tools button{font-size:13px;letter-spacing:.22em;padding:10px 4px}
-/* — boutons flottants — */
-.fab{position:fixed;z-index:31;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);width:44px;height:44px;border-radius:50%;border:1px solid rgba(242,242,246,.28);background:rgba(2,3,8,.35);display:flex;align-items:center;justify-content:center;padding:0;color:var(--fg);font-size:16px;letter-spacing:0;opacity:.6;transition:opacity .3s}
-.fab:hover,.fab:focus-visible{opacity:1;letter-spacing:0}
-.fab::after{display:none}
-#fabMenu{right:calc(env(safe-area-inset-right,0px) + 20px)}
-#fabSound{right:calc(env(safe-area-inset-right,0px) + 76px)}
-/* — barre des 10 actes — */
-#actbar{position:fixed;z-index:5;left:calc(env(safe-area-inset-left,0px) + 20px);right:140px;bottom:calc(env(safe-area-inset-bottom,0px) + 30px);display:flex;gap:6px;pointer-events:none}
-#actbar i{flex:1;height:2px;background:rgba(242,242,246,.18);transition:background .6s,box-shadow .6s}
-#actbar i.done{background:rgba(242,242,246,.5)}
-#actbar i.on{background:var(--acc);box-shadow:0 0 10px var(--acc)}
-body.hide #actbar,body.hide .fab{display:none}
-/* — texte d'œuvre : 4 lignes max, s'efface quand on bouge — */
-#narrative{transition:opacity .5s}
-body.moving #narrative{opacity:0}
-#narrative p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-/* — teinte d'ambiance par acte — */
-@property --tint{syntax:'<color>';inherits:true;initial-value:#000000}
-:root{--tint:#000000;transition:--tint 2s ease}
-#tint{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--tint) 16%,transparent),transparent 72%)}
-/* — mode édition : caché si pas ?edit=1 — */
-body:not(.edit) .editonly{display:none!important}
-</style>
-</head>
-<body class="welcome">
-<canvas id="gl" role="application" tabindex="0" aria-label="Constellation de peintures en particules. Flèches pour changer d’œuvre, M pour le menu."></canvas>
-<canvas id="hud" aria-hidden="true"></canvas>
-<canvas id="actFx" aria-hidden="true"></canvas>
-<div id="snapTrack" aria-hidden="true"></div>
-<div id="bar" aria-hidden="true"></div>
-<div id="tint" aria-hidden="true"></div>
-
-<header id="chrome" class="ui">
-  <button class="brand" id="brand" aria-label="Ouvrir le menu">Voie Lactée<small>115 peintures, de la poussière à la lumière</small></button>
-  <div id="controls">
-    <button id="btnSound" aria-pressed="false" aria-label="Activer le son" title="Son (S)">
-      <svg class="off" viewBox="0 0 24 24"><path d="M4 9v6h3l5 4V5L7 9H4Z"/><path d="M16 9.5 21 14M21 9.5 16 14"/></svg>
-      <svg class="on" viewBox="0 0 24 24"><path d="M4 9v6h3l5 4V5L7 9H4Z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12"/></svg>
-    </button>
-    <button id="btnEdit" aria-label="Outils d’édition" title="Édition">
-      <svg viewBox="0 0 24 24"><path d="m14.5 5.5 4 4M4 20l4.5-1 9-9a2.8 2.8 0 0 0-4-4l-9 9L4 20Z"/></svg>
-    </button>
-    <button id="btnMenu" aria-label="Ouvrir le menu" aria-haspopup="dialog" title="Menu (M)">
-      <svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg>
-    </button>
-  </div>
-</header>
-
-<nav id="actbar" class="ui" aria-label="Progression par acte" id="progress"></nav>
-<div id="actLive" class="sr" aria-live="polite"></div>
-
-<section id="narrative" class="ui" aria-live="polite">
-  <div id="narMeta"></div>
-  <h2 id="narTitle"></h2>
-  <div id="narBy"></div>
-  <p id="narText"></p>
-</section>
-<div id="hint" class="ui" aria-hidden="true">Défilez pour entrer<i></i></div>
-<div id="toast" role="status" aria-live="polite"></div>
-<pre id="perfHud" aria-hidden="true"></pre>
-
-<section id="welcome" aria-labelledby="welcomeTitle">
-  <canvas id="introStars" aria-hidden="true"></canvas>
-  <div class="welcomeBox editonly">
-    <div class="welcomeMark editonly">Une traversée en dix actes</div>
-    <h1 id="welcomeTitle">La peinture<br><em>en poussière</em></h1>
-    <p class="lead editonly">Dix émotions, des siècles de peinture. Avancez doucement : chaque toile naît d'un nuage de lumière.</p>
-    <button id="wEnter">Entrer <svg viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6"/></svg></button>
-    <div class="sound" role="group" aria-label="Choix du son">
-      <span>Son</span>
-      <button id="wSoundOff" aria-pressed="true">Silence</button>
-      <button id="wSoundOn" aria-pressed="false">Paysage sonore</button>
-    </div>
-    <p class="meta editonly" id="welcomeMeta">Chargement du manifeste…</p>
-    <button id="wT0">Voir la galerie essentielle</button>
-  </div>
-</section>
-
-<section id="menu" role="dialog" aria-modal="true" aria-labelledby="menuTitle" aria-hidden="true">
-  <div class="inner">
-    <header>
-      <h2 id="menuTitle">Voie Lactée<small>La peinture en poussière de lumière</small></h2>
-      <button id="menuClose" aria-label="Fermer le menu"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-    </header>
-    <div id="menuGrid">
-      <div class="menuCol">
-        <h3>Constellation</h3>
-        <canvas id="map" tabindex="0" aria-label="Carte des œuvres. Cliquez sur une étoile pour y aller."></canvas>
-        <p id="mapCap">Chaque point est une œuvre. Cliquez pour y voler.</p>
-      </div>
-      <div class="menuCol" id="menuListWrap">
-        <h3>Œuvres <span id="menuProgress"></span></h3>
-        <input id="searchQ" type="search" placeholder="Titre, artiste, acte…" autocomplete="off" aria-label="Rechercher une œuvre">
-        <div id="workList" role="list"></div>
-      </div>
-      <div class="menuCol">
-        <h3>Réglages</h3>
-        <div class="setting"><span>Visite</span><button id="mFree" aria-pressed="false">Mode libre</button></div>
-        <div class="setting"><span>Son</span><button id="mSound" aria-pressed="false">Silence</button></div>
-        <div class="setting"><span>Qualité</span>
-          <select id="mQuality" aria-label="Qualité de rendu">
-            <option value="auto">Auto</option><option value="T0">Essentiel</option><option value="T1">Léger</option><option value="T2">Équilibré</option><option value="T3">Haute</option>
-          </select>
-        </div>
-        <div class="setting"><span>Reprendre</span><button id="mResume">Fermer</button></div>
-        <details>
-          <summary>Crédits &amp; sources</summary>
-          <div id="creditsList"></div>
-          <p class="note editonly">Œuvres du domaine public ou sous CC0. Chaque notice renvoie à Wikimedia Commons. Vérifiez les droits locaux avant toute réutilisation.</p>
-        </details>
-        <details>
-          <summary>Aide &amp; raccourcis</summary>
-          <p class="note editonly">Défilement : avancer d’une œuvre. Glisser : faire pivoter la toile. Double-clic : réinitialiser le geste. Molette avec Ctrl : approcher le détail.</p>
-          <p class="keys"><b>M</b> menu · <b>H</b> masquer l’interface · <b>P</b> mesures · <b>S</b> son · <b>F</b> mode libre · <b>← →</b> œuvre précédente/suivante · <b>Échap</b> fermer</p>
-        </details>
-        <p class="note editonly">Un doute, une œuvre à retirer ? Les outils d’édition sont réservés à <code>?edit=1</code>.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="finale" aria-hidden="true">
-  <canvas id="finalCanvas" aria-label="Constellation finale des œuvres. Cliquez sur une étoile pour la revisiter."></canvas>
-  <div id="finalHover"></div>
-  <div class="finalBox">
-    <p class="eyebrow">Fin de la traversée</p>
-    <h2>Nous sommes la poussière<br>dont les tableaux se souviennent.</h2>
-    <p id="finalText">Cent quinze œuvres, dix actes, un même noir. La constellation reste ouverte.</p>
-    <div class="acts">
-      <button id="finalMenu">Ouvrir la carte</button>
-      <button id="finalReplay">Recommencer</button>
-    </div>
-  </div>
-</section>
-
-<aside id="editPanel" aria-label="Outils d’édition">
-  <header><h2>Édition</h2><button id="edClose" aria-label="Fermer les outils" style="font-size:11px;color:var(--mute);min-height:44px">Fermer ×</button></header>
-  <p id="eCount">0 œuvres</p>
-  <div class="editActions editonly">
-    <button id="eAdd">＋ Images</button>
-    <button id="eFolder">＋ Dossier</button>
-    <button id="eLink">＋ Lien</button>
-    <button id="exPng">PNG</button>
-    <button id="exSave">Projet</button>
-    <button id="exLoad">Charger</button>
-  </div>
-  <h3 style="font:400 9px/1.4 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--acc);margin:0 0 4px" class="editonly">Œuvre sélectionnée</h3>
-  <div id="editor" class="editonly"></div>
-  <p class="note editonly">Les modifications restent locales jusqu’à l’export du projet. N’ajoutez que des images dont vous détenez les droits.</p>
-</aside>
-
-<div id="t0Bar" role="region" aria-label="Galerie essentielle">
-  <span class="t editonly">Voie Lactée · essentiel</span><span class="c" id="t0Count"></span>
-  <button id="t0Close">Quitter</button>
-</div>
-<div id="t0Gallery" role="region" aria-label="Galerie 2D des œuvres">
-  <div id="t0Intro"><h1>La peinture en poussière</h1><p>Mode essentiel · sans WebGL · images et récits</p></div>
-  <div id="t0Grid"></div>
-  <div id="t0Detail" aria-live="polite"><h2></h2><p class="by"></p><p></p></div>
-</div>
-
-<div id="loading" role="status" aria-live="polite"><div><div class="in">Assemblage de la poussière</div><div class="ln"><i></i></div></div></div>
-<input id="fileInput" type="file" accept="image/*" multiple hidden>
-<input id="folderInput" type="file" webkitdirectory directory multiple hidden>
-<input id="projectInput" type="file" accept="application/json,.json" hidden>
-<noscript><p style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#000;color:#fff;font:16px serif;padding:30px;text-align:center">Voie Lactée a besoin de JavaScript. Activez-le pour entrer dans la galerie.</p></noscript>
-<script type="module" src="./scripts/vl-main.js"></script>
-<button class="fab" id="fabMenu" aria-label="Menu" title="Menu">≡</button>
-<button class="fab" id="fabSound" aria-label="Son" title="Son">♪</button>
-</body>
-</html>

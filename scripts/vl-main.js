@@ -33,7 +33,7 @@ const exportKit = new ExportKit(app, ui, app.load);
 app.ui = ui;
 
 app.onEvent = (kind, data) => {
-  if (kind === 'chapter') { ui.setChapter(data.index, data.work, data.act); updateActBar(data); }
+  if (kind === 'chapter') { ui.setChapter(data.index, data.work, data.act); }
   else if (kind === 'frame') ui.updateFrame(data);
   else if (kind === 'finale') ui.showFinale(data);
   else if (kind === 'menu') { if (ui.menuOpen) ui.closeMenu(); else ui.openMenu(); }
@@ -133,74 +133,9 @@ async function enterGallery(withSound, instant = false) {
   document.documentElement.style.setProperty('--acc', app.actInfo(app.actId)?.color || '#c9d3ff');
   window.setTimeout(() => { if (!started) return; const h = $('hint'); if (h && scrollY < 4) h.classList.add('on'); }, 6000);
   addEventListener('scroll', () => { if (scrollY > 40) $('hint')?.classList.remove('on'); }, { passive: true, once: true });
-  ui.toast('Défilez pour traverser · M pour la carte', 3200);
-  updateSpacer();
+ui.toast('Défilez pour traverser · M pour la carte', 3200);
   if (EDIT) { document.body.classList.add('edit'); document.body.classList.add('editOpen'); ui.renderEditor(); }
 }
-
-/* — immersion : menu, mode dev, mode édition, mouvement — */
-(function immersiveUi() {
-  const body = document.body;
-  if (new URLSearchParams(location.search).get('edit') === '1') body.classList.add('edit');
-  const fabMenu = document.getElementById('fabMenu');
-  const tools = document.getElementById('tools');
-  if (fabMenu) fabMenu.addEventListener('click', () => body.classList.toggle('menu-open'));
-  if (tools) tools.addEventListener('click', e => { if (e.target.closest('button')) setTimeout(() => body.classList.remove('menu-open'), 120); });
-  addEventListener('keydown', e => {
-    if (e.key === 'Escape') body.classList.remove('menu-open');
-    if ((e.key === 'p' || e.key === 'P') && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) body.classList.toggle('dev');
-  });
-  let t = 0;
-  const moving = () => { body.classList.add('moving'); clearTimeout(t); t = setTimeout(() => body.classList.remove('moving'), 700); };
-  addEventListener('scroll', moving, { passive: true });
-  addEventListener('wheel', moving, { passive: true });
-addEventListener('wheel', moving, { passive: true });
-  addEventListener('touchmove', moving, { passive: true });
-  const fabSound = document.getElementById('fabSound');
-  if (fabSound) fabSound.addEventListener('click', () => { const on = window.app.audio.toggle(); window.ui?.syncSound(on); });
-  })();
-
-/* — barre des actes + teinte — */
-let ACTS = [];
-fetch('./artworks/manifest.json').then(r => r.json()).then(m => {
-  ACTS = m.acts || [];
-  const bar = document.getElementById('actbar');
-  if (bar) { bar.textContent = ''; ACTS.forEach(() => bar.appendChild(document.createElement('i'))); }
-}).catch(() => {});
-function actIndexOfChapter(idx) {
-  const w = (app.works.filter(x => x.visible))[idx];
-  if (w && w.act) { const k = ACTS.findIndex(a => a.id === w.act); if (k >= 0) return k; }
-  let acc = 0; for (let k = 0; k < ACTS.length; k++) { acc += ACTS[k].count; if (idx < acc) return k; }
-  return Math.max(0, ACTS.length - 1);
-}
-function updateActBar(idx) {
-  if (!ACTS.length) return;
-  const k = actIndexOfChapter(idx);
-  const bar = document.getElementById('actbar');
-  if (bar) [...bar.children].forEach((el, i) => { el.className = i < k ? 'done' : i === k ? 'on' : ''; });
-  if (ACTS[k] && ACTS[k].color) document.documentElement.style.setProperty('--tint', ACTS[k].color);
-}
-
-/* — hauteur de scroll proportionnelle au nombre d'œuvres — */
-function updateSpacer() {
-  const sp = document.getElementById('spacer'); if (!sp) return;
-  const n = Math.max(1, app.works.filter(w => w.visible).length);
-  sp.style.height = (n * 100 + 100) + 'vh';
-  window.__updateSpacer = updateSpacer;
-}
-
-3b. Dans le fichier, trouve la fonction qui contient `kind === 'tier'` (vers la ligne 43). Dans cette même suite de `if / else if`, trouve la branche `kind === 'chapter'` (fais grep -n "'chapter'" scripts/vl-main.js). Ajoute `updateActBar(data);` comme DERNIÈRE instruction de cette branche. Si la branche n'existe pas, ajoute juste avant `else if (kind === 'tier')` :
-  else if (kind === 'chapter') { updateActBar(data); }
-  started = true;
-  ui.loading(false);
-  $('welcome')?.classList.add('off');
-  document.body.classList.remove('welcome');
-  document.body.classList.add('t0');
-  document.documentElement.style.overflow = '';
-  ui.showT0();
-  if (fromButton) ui.toast('Mode essentiel · images et récits');
-}
-
 function leaveT0() {
   if (!app.gl.gl) { ui.toast('WebGL indisponible sur cet appareil · mode essentiel conservé'); return; }
   document.body.classList.remove('t0');
@@ -242,7 +177,6 @@ async function addImages(files) {
   })));
   if (!added.length) { ui.loading(false); ui.toast('Images illisibles'); return; }
   added.forEach(w => app.works.push(w));
-  updateSpacer();
   app.load.setWorks(app.works);
   app.rebuild();
   ui.build(); ui.loading(false);
@@ -293,6 +227,16 @@ function startIntroStars() {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); } });
 }
 
+function enterT0(fromButton = false) {
+  started = true;
+  ui.loading(false);
+  $('welcome')?.classList.add('off');
+  document.body.classList.remove('welcome');
+  document.body.classList.add('t0');
+  document.documentElement.style.overflow = '';
+  ui.showT0();
+  if (fromButton) ui.toast('Mode essentiel · images et récits');
+}
 window.__vlEnter = (withSound = false) => enterGallery(!!withSound, true);
 window.__vlState = () => ({ started, entered: app.entered, works: app.works.length, n: app.n, tier: app.tierResolved, chapter: app.chapter, loading: $('loading')?.classList.contains('on'), welcome: document.body.classList.contains('welcome'), error: window.__enterError || null });
 boot();

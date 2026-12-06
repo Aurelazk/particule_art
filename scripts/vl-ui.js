@@ -135,6 +135,7 @@ export class UI {
       if (act) {
         const root = document.documentElement;
         root.style.setProperty('--acc', act.color || '#c9d3ff');
+        if (act && act.color) root.style.setProperty('--tint', act.color);
         const live = $('actLive'); if (live) live.textContent = (act.title || '') + '. ' + (act.emotion || '');
         if (this._act !== act.id) { this._act = act.id; this.actParticles(act); }
       }

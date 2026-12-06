@@ -1,0 +1,14 @@
+artworks/*.jpg
+artworks/batches/
+reports/
+captures/
+scripts/.probe.mjs
+scripts/screenshots.mjs
+scripts/serve.mjs
+scripts/gen-hd.mjs
+scripts/gen-content.mjs
+scripts/next-batch.mjs
+scripts/apply-batch.mjs
+scripts/prune-hd.mjs
+test-vl-core.mjs
+*.log
