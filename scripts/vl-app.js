@@ -79,7 +79,10 @@ export class App {
     addEventListener('visibilitychange', () => {
       this.hidden = document.hidden;
       this.gl.setHidden(this.hidden); this.paused = this.hidden;
-      if (!this.hidden) this.lastFrame = performance.now();
+      if (!this.hidden) {
+        this.lastFrame = performance.now();
+        if (this.entered && !this.rafId) this.rafId = requestAnimationFrame(this._af);
+      }
     });
     const cv = this.canvas;
     cv.addEventListener('pointerdown', e => {
@@ -237,7 +240,7 @@ export class App {
     this.gl.setPixelRatio(tier === 'T3' ? 2 : tier === 'T2' ? 1.25 : 1);
     this.pointScale = tier === 'T3' ? 0.82 : 1;
     if (!initial) { this.emit('tier', tier); localStorage.setItem('vl-tier', tier); }
-    if (tier === 'T0') this.emit('t0');
+    if (tier === 'T0' && !initial) this.emit('t0');
   }
   setQuality(v) {
     this.qualityLock = v === 'auto' ? null : v;
@@ -257,7 +260,7 @@ export class App {
   _af(now) {
     const dt = clamp((now - this.lastFrame) / 1000, 0.001, 0.05);
     this.lastFrame = now;
-    if (this.paused || this.hidden) return;
+    if (this.paused || this.hidden) { this.rafId = 0; return; }
     this.time += dt;
     this.fps = this.fps * 0.94 + (1 / dt) * 0.06;
     this.frameHist.push(1000 * dt); if (this.frameHist.length > 90) this.frameHist.shift();

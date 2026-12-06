@@ -26,6 +26,8 @@ export class UI {
     on('menu', 'click', e => { if (e.target === $('menu')) this.closeMenu(); });
     on('btnSound', 'click', () => this.toggleSound());
     on('mSound', 'click', () => this.toggleSound());
+    on('fabMenu', 'click', () => this.openMenu());
+    on('fabSound', 'click', () => this.toggleSound());
     on('wSoundOn', 'click', () => this.setSoundChoice(true));
     on('wSoundOff', 'click', () => this.setSoundChoice(false));
     on('mFree', 'click', () => this.app.setFree(!this.app.free));
@@ -472,14 +474,15 @@ export class UI {
   /* T0 */
   showT0() {
     document.body.classList.add('t0');
+    const works = this.works || this.app.works || [];
     const bar = $('t0Bar'), grid = $('t0Grid'), cnt = $('t0Count');
     if (bar) bar.classList.add('on');
-    if (cnt) cnt.textContent = this.works.length + ' œuvres';
+    if (cnt) cnt.textContent = works.length + ' œuvres';
     if (!grid) return;
-    grid.innerHTML = this.works.map((w, i) => '<button class="t0Card" data-i="' + i + '"><img loading="lazy" decoding="async" alt="" src="' + esc(w.prev || w.thumb || '') + '"><b>' + esc(w.title) + '</b><span>' + esc(w.artist) + (w.year ? ' · ' + esc(w.year) : '') + '</span></button>').join('');
+    grid.innerHTML = works.map((w, i) => '<button class="t0Card" data-i="' + i + '"><img loading="lazy" decoding="async" alt="" src="' + esc(w.prev || w.thumb || '') + '"><b>' + esc(w.title) + '</b><span>' + esc(w.artist) + (w.year ? ' · ' + esc(w.year) : '') + '</span></button>').join('');
     grid.querySelectorAll('.t0Card').forEach(c => c.addEventListener('click', () => {
       grid.querySelectorAll('.t0Card').forEach(x => x.classList.remove('sel')); c.classList.add('sel');
-      const w = this.works[+c.dataset.i];
+      const w = works[+c.dataset.i];
       const d = $('t0Detail'); if (!d) return;
       d.classList.add('on');
       d.querySelector('h2').textContent = w.title;
@@ -488,5 +491,5 @@ export class UI {
       d.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'nearest' });
     }));
   }
-  hideT0() { document.body.classList.remove('t0'); this.hooks.t0close?.(); }
+  hideT0() { document.body.classList.remove('t0'); $('t0Bar')?.classList.remove('on'); this.hooks.t0close?.(); }
 }

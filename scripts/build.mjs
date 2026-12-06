@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SHELL = [
   'index.html', 'scripts/vl-core.js', 'scripts/vl-gl.js', 'scripts/vl-load.js', 'scripts/vl-worker.js',
-  'scripts/vl-audio.js', 'scripts/vl-ui.js', 'scripts/vl-export.js', 'scripts/vl-main.js',
+  'scripts/vl-audio.js', 'scripts/vl-ui.js', 'scripts/vl-export.js', 'scripts/vl-app.js', 'scripts/vl-main.js',
   'artworks/manifest.json', 'artworks/content.json', 'perf-budget.json'
 ];
 const hash = crypto.createHash('sha256');

@@ -139,6 +139,8 @@ ui.toast('Défilez pour traverser · M pour la carte', 3200);
 function leaveT0() {
   if (!app.gl.gl) { ui.toast('WebGL indisponible sur cet appareil · mode essentiel conservé'); return; }
   document.body.classList.remove('t0');
+  $('t0Bar')?.classList.remove('on');
+  $('t0Detail')?.classList.remove('on');
   $('welcome')?.classList.remove('off');
   document.body.classList.add('welcome');
   started = false;

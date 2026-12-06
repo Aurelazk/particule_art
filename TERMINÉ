@@ -1,25 +1,19 @@
 TERMINÉ
 
-Étapes réussies : 1, 2, 3, 4, 5, 6, 7, 8
-Étapes annulées : aucune
+Audit et remise en état effectués. Voir RAPPORT.md pour le détail.
 
-Toutes les 115 œuvres ont été réécrites avec de nouveaux textes conformes aux règles définies. Le manifeste artworks/texts.fr.json contient maintenant uniquement des histoires de 100-260 caractères avec de vraies apostrophes françaises, sans "contexte historique et artistique" ni "s'inscrit dans".
+- index.html restauré et corrigé (accueil, ids, démarrage, service worker)
+- boucle d'animation réparée au retour d'onglet
+- mode essentiel T0 et sortie corrigés
+- vl-app.js ajouté au shell du service worker
+- textes régénérés et vérification d'apostrophes corrigée
+- manifeste et content.json cohérents
 
-Vérification finale :
-- CODE OK (pas d'erreurs de syntaxe)
-- 11 "apostrophe suspecte" restantes (voir limitations connues)
-- SITE OK
-
-Sortie de npm test :
+npm test :
 CODE OK
-apostrophe suspecte 70-triomphe-mort
-apostrophe suspecte 44-ambassadeurs
-apostrophe suspecte 90-bateliers-volga
-apostrophe suspecte 89-massacre-scio
-apostrophe suspecte 95-gassed
-apostrophe suspecte 23-ophelie
-apostrophe suspecte 34-fils
-apostrophe suspecte 101-ile-morts
-apostrophe suspecte 105-sorrow
-apostrophe suspecte 03-autoportrait
-apostrophe suspecte 01-nuit-etoilee
+TEXTES OK
+SITE OK
+TESTS vl-core OK · 12 stations · chapitre 6/12 = 0.5
+ASSETS OK (30/115 HD)
+
+Test navigateur et hors ligne : OK.

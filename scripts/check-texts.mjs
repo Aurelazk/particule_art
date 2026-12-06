@@ -2,7 +2,7 @@ import fs from 'fs';
 const m = JSON.parse(fs.readFileSync('artworks/manifest.json', 'utf8'));
 const t = JSON.parse(fs.readFileSync('artworks/texts.fr.json', 'utf8'));
 let bad = 0;
-const apostropheRegex = /\b[LlDdSsNnJjMm] [a-zéèêàâîôûœ]/;
+const apostropheRegex = /(?<![\p{L}\p{N}_])(?:[lLdDsSnNjJmMcC]|qu|Qu|QU)(?=\s+\p{Ll})/u;
 const storyIds = new Set();
 for (const a of m.artworks) {
   const x = t[a.id];

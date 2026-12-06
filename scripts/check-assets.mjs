@@ -51,7 +51,7 @@ if (content) {
   if (storyDiff < works.length * 0.8) errors.push('content.json : notices trop proches des narratifs (' + storyDiff + ')');
 } else warnings.push('content.json absent');
 
-for (const rel of ['index.html', 'scripts/vl-main.js', 'scripts/vl-core.js', 'scripts/vl-gl.js', 'scripts/vl-load.js', 'scripts/vl-worker.js', 'scripts/vl-ui.js', 'scripts/vl-audio.js', 'scripts/vl-export.js', 'sw.js']) {
+for (const rel of ['index.html', 'scripts/vl-main.js', 'scripts/vl-app.js', 'scripts/vl-core.js', 'scripts/vl-gl.js', 'scripts/vl-load.js', 'scripts/vl-worker.js', 'scripts/vl-ui.js', 'scripts/vl-audio.js', 'scripts/vl-export.js', 'sw.js']) {
   if (!fss.existsSync(path.join(ROOT, rel))) errors.push('fichier requis absent : ' + rel);
 }
 if (fss.existsSync(path.join(ROOT, 'scripts/vl-sw.js'))) errors.push('doublon scripts/vl-sw.js encore présent');

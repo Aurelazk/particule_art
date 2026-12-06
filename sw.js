@@ -1,6 +1,6 @@
 'use strict';
 /* Généré par scripts/build.mjs — ne pas éditer à la main. */
-const VERSION = 'vl-e29074ca97';
+const VERSION = 'vl-1fa0fe9b8c';
 const SHELL = [
   "/",
   "/index.html",
@@ -11,6 +11,7 @@ const SHELL = [
   "/scripts/vl-audio.js",
   "/scripts/vl-ui.js",
   "/scripts/vl-export.js",
+  "/scripts/vl-app.js",
   "/scripts/vl-main.js",
   "/artworks/manifest.json",
   "/artworks/content.json",
